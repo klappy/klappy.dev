@@ -41,8 +41,8 @@ see_also:
 ## WHAT — The Execute Contract (amended 2026-12-11)
 
 Collapsing the surface into one `execute` verb hides the real operation inside
-the arguments. Every record and every check must pull it back out. Two rules
-apply to every server that adopts this surface.
+the arguments. Every record and every check must pull it back out. These
+three rules apply to every server that adopts this surface.
 
 5. **The action name is a first-class field everywhere a call is recorded.**
    Telemetry rows (every channel: the sampled mirror and the channel of
@@ -59,7 +59,15 @@ apply to every server that adopts this surface.
    rejected. Fields that apply to every action (for example a trace opt-in or
    conversation state) are declared once and accepted everywhere. Use a
    community-maintained schema library (Zod, or the server's existing
-   validator); never a hand-rolled checker.
+   validator); never a hand-rolled checker. MCP SDKs validate before the
+   handler runs and silently drop unknown keys, so the server must check the
+   raw arguments itself while still advertising the real schema in
+   `tools/list`. Three narrow allowances, each reported in the response
+   rather than silent: the shared primary `input` sent to an action that
+   takes none is ignored (older unified tools required it on every call);
+   legacy tool names in their deprecation window drop unknown fields instead
+   of rejecting them, as they did before; and an operator switch may relax
+   rule 6 to drop-and-report during a migration. Strict is the default.
 7. **A rejection names the action and points back to the docs.** The error
    says which action was called, lists each field and what is wrong with it,
    and gives the exact `docs {capability: "<action>"}` call that returns the
