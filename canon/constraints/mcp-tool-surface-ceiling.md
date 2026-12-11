@@ -49,30 +49,41 @@ three rules apply to every server that adopts this surface.
    record), logs, and traces carry the routed action (`search`, `get`,
    `time`, ...) in its own named field, next to the tool name. A legacy or
    alias tool name that routes into `execute` records the action it routed
-   to. A call that is rejected before it runs is recorded too, with its
-   action and an error outcome. Permissions, rate limits and dashboards key
-   on that field, never on parsing the arguments again.
-6. **Each action's input is validated strictly against that action's own
-   schema before it runs.** The schema is the same one `docs {capability}`
-   serves, so the check and the documentation cannot drift. Wrong types,
-   missing required fields, and fields that belong to a different action are
-   rejected. Fields that apply to every action (for example a trace opt-in or
-   conversation state) are declared once and accepted everywhere. Use a
-   community-maintained schema library (Zod, or the server's existing
-   validator); never a hand-rolled checker. MCP SDKs validate before the
-   handler runs and silently drop unknown keys, so the server must check the
-   raw arguments itself while still advertising the real schema in
-   `tools/list`. Three narrow allowances, each reported in the response
-   rather than silent: the shared primary `input` sent to an action that
-   takes none is ignored (older unified tools required it on every call);
-   legacy tool names in their deprecation window drop unknown fields instead
-   of rejecting them, as they did before; and an operator switch may relax
-   rule 6 to drop-and-report during a migration. Strict is the default.
-7. **A rejection names the action and points back to the docs.** The error
-   says which action was called, lists each field and what is wrong with it,
-   and gives the exact `docs {capability: "<action>"}` call that returns the
-   schema. The result is flagged as an error (`isError: true` in MCP), so
-   clients and telemetry both see a failure, not a success with odd content.
+   to. Each row also records the outcome of the argument check (rule 6):
+   `ok`, `ignored` (the call ran, some fields were ignored) or `rejected`
+   (the call did not run). A rejected call is recorded with its action; when
+   the action itself was missing or unknown, the action field is empty.
+   Permissions, rate limits and dashboards key on these fields, never on
+   parsing the arguments again.
+6. **Each action's input is checked against that action's own schema before
+   it runs, and only a call the action cannot run fails.** The schema is the
+   same one `docs {capability}` serves, so the check and the documentation
+   cannot drift. Fields that apply to every action (for example a trace
+   opt-in or conversation state) are declared once and accepted everywhere.
+   - *Fails, with rule 7's error:* a missing or unknown action, a missing
+     required field, or a value of the wrong type. The action cannot run as
+     asked, and guessing would change what it does without saying so.
+   - *Runs, with a warning:* a field the action does not take (misspelled,
+     belonging to another action, or simply extra). The field is ignored,
+     the call runs, and the response names each ignored field, suggests the
+     declared field it most likely meant when one is close, and gives the
+     `docs {capability}` call. The warning is in the structured result and
+     in the human-readable text, so neither a client nor a model can miss it.
+     A warning never fails the call.
+   Use a community-maintained schema library (Zod, or another such library
+   the server already uses); never a hand-rolled checker. MCP SDKs validate
+   before the handler runs and silently drop unknown keys, so the server must
+   check the raw arguments itself while still advertising the real schema in
+   `tools/list`. Warn-and-run is the default for every tool name, legacy
+   names included. An operator switch may make ignored fields fail instead
+   (strict mode); it is off unless set, and the server reports which mode it
+   runs in.
+7. **A failure names the action and points back to the docs.** The error
+   says which action was called, lists each field and what is wrong with it
+   (with the likely intended action or field when one is close), and gives
+   the exact `docs {capability: "<action>"}` call that returns the schema.
+   The result is flagged as an error (`isError: true` in MCP), so clients and
+   telemetry both see a failure, not a success with odd content.
 
 ## WHY — Rationale and the Motivating Failure
 
@@ -86,16 +97,20 @@ not the count; it is the frame the count implies
 (`klappy://canon/methods/reframe-before-trimming`). Fixing the frame to
 "explain, act, observe" makes the trim mechanical.
 
-The Execute Contract exists because of a real regression. On 2026-12-11,
-oddkit 0.31.0 moved every capability under `execute`, and legacy calls were
-all logged as tool name `oddkit`: the per-action breakdown the maintainer
-relies on disappeared overnight (fixed in klappy/oddkit#250). The cause was
+The Execute Contract exists because of a real regression. Once oddkit
+0.31.0 moved every capability under `execute`, legacy calls were all logged
+as tool name `oddkit`, and the per-action breakdown the maintainer relies on
+disappeared; it was found and fixed on 2026-12-11 (klappy/oddkit#250). The cause was
 structural, not a typo: once one verb carries every operation, anything that
 keys on the tool name sees one bucket. Naming the action as its own field
-removes the whole class of bug. Strict per-action validation is the same idea
-on the input side: a single permissive schema for every action accepts
-arguments that the chosen action silently ignores, so a caller's mistake
-looks like a success.
+removes the whole class of bug. Per-action checking is the same idea on the
+input side: a single permissive schema for every action accepts arguments
+that the chosen action silently ignores, so a caller's mistake looks like a
+success. The fix is to make the mistake visible, not to break the call. The
+captain's ruling on the 2026-12-11 call: ignore what is extra or misspelled,
+still respond, and surface the problem in the response instead of failing.
+Silence was the defect; a hard failure on a harmless extra field only trades
+one cost for another.
 
 ## ENFORCEMENT — The Named Enforcer, Honestly Graded
 
@@ -105,9 +120,11 @@ mechanical counts tools yet. Promotion to a mechanical gate is queued, not
 promised.
 
 The Execute Contract (rules 5 to 7) is enforced per server by tests in that
-server's repo: one test that every recorded row carries the action, and one
-that a wrong-action field, a wrong type and a missing required field each
-return an error naming the action and its `docs` call. Grade: **mechanical
+server's repo: one test that every recorded row carries the action and the
+argument-check outcome; one that a wrong type and a missing required field
+each return an error naming the action and its `docs` call; and one that a
+field the action does not take still runs and returns a warning naming the
+field and the `docs` call. Grade: **mechanical
 where those tests exist** (oddkit first), advisory elsewhere until each
 server adds them.
 
@@ -120,9 +137,11 @@ vodka-architecture. Adopters outside this house are invited, not bound.
 
 `tools/list` on the deployed server returns ≤ 4 entries. For the Execute
 Contract: one `execute` call per action produces telemetry rows whose action
-field equals that action; one deliberately wrong call per rule (wrong type,
-missing required field, another action's field) returns `isError: true` with
-the action named and the `docs {capability}` pointer present. The spec's vodka
+field equals that action; a deliberately wrong type and a missing required
+field each return `isError: true` with the action named and the
+`docs {capability}` pointer present; and a misspelled or foreign field returns
+a normal result carrying a warning that names the field, its likely intended
+field, and the same pointer (default mode). The spec's vodka
 boundary sections ("knows / does not know / is NOT") exist and are consistent
 with the tool list. The server's `docs()` boarding pass cites this constraint's
 URI — code points back at the policy that governs it, closing the policy-first

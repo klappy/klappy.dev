@@ -20,12 +20,12 @@ Per-file versions are intentionally omitted to reduce ceremony and prevent metad
 
 ## 0.46.0 — 2026-12-11
 
-**The Execute Contract — the action is a first-class field, and each action's input is checked strictly**
+**The Execute Contract — the action is a first-class field; each action's input is checked, and only a call the action cannot run fails**
 
 ### Changed — Constraints
 
-- **MCP Tool Surface Ceiling** (`canon/constraints/mcp-tool-surface-ceiling.md`) — adds rules 5 to 7 for every server that routes through one `execute` verb: record the action as its own field in all telemetry, logs and traces (legacy names and rejected calls included); validate each action's input strictly against its own schema, the one `docs {capability}` serves, with a community-maintained schema library; reject with an error that names the action and gives the `docs` call. Motivating incident: oddkit 0.31.0 logged every legacy call as `oddkit` (klappy/oddkit#250). Captain's ask on the 2026-12-11 call: amend the rules first, then implement.
-- **Telemetry Governance** (`canon/constraints/telemetry-governance.md`) — adds the Action dimension (Analytics Engine slot 10, D1 `action` column), clarifies that Tool name is the registration that handled the call, and adds Emission Contract rule 5: calls rejected before they run are recorded with an error outcome.
+- **MCP Tool Surface Ceiling** (`canon/constraints/mcp-tool-surface-ceiling.md`) — adds rules 5 to 7 for every server that routes through one `execute` verb: record the action and the argument-check outcome as their own fields in all telemetry, logs and traces (legacy names and rejected calls included); check each action's input against its own schema, the one `docs {capability}` serves, with a community-maintained schema library; fail only a call the action cannot run (missing or unknown action, missing required field, wrong type) with an error that names the action and gives the `docs` call; run a call with fields the action does not take, ignoring them and warning with each field, its likely intended field, and the `docs` call. Strict mode (ignored fields fail) is an operator opt-in. Motivating incident: oddkit 0.31.0 logged every legacy call as `oddkit` (klappy/oddkit#250). Captain's rulings on the 2026-12-11 call: amend the rules first, then implement; ignore extra or misspelled fields, still respond, and surface the problem instead of failing.
+- **Telemetry Governance** (`canon/constraints/telemetry-governance.md`) — adds the Action dimension (Analytics Engine slot 10, D1 `action` column) and the Argument check dimension (slot 11, D1 `arg_check`: `ok`, `ignored`, `rejected`), clarifies that Tool name is the registration that handled the call, and adds Emission Contract rule 5: rejected and warned calls are recorded, outcome only.
 
 ## 0.45.0 — 2026-10-10
 
