@@ -11,7 +11,7 @@ tags: ["odd", "oddkit", "challenge", "base-prerequisites", "universal"]
 epoch: E0008
 date: 2026-04-16
 derives_from: "canon/constraints/epistemic-challenge.md, odd/challenge-types/how-to-write-challenge-types.md"
-governs: "oddkit_challenge universal prerequisite checks applied regardless of matched type"
+governs: "oddkit execute{action:challenge} universal prerequisite checks applied regardless of matched type"
 status: active
 target_repo: "outcomes-driven-development"
 ---
@@ -24,7 +24,7 @@ target_repo: "outcomes-driven-development"
 
 ## Summary — Three Universal Checks That Run On Every Challenge
 
-This article governs three prerequisite checks that run on every oddkit_challenge invocation regardless of which types matched: evidence cited, source named, and confidence signaled. Type overlays add domain-specific checks in addition to these; they do not replace them. The check vocabularies are deliberately broad (`saw`, `heard`, `read`, `observed`, `example`, `case`, `data`) because evidence has different surface forms across domains — measurements in engineering, quotes in writing, testimony in ministry. Missing base prerequisites produce explicit gap messages in the response. If this article is absent, the server proceeds with type-overlay prerequisites only and logs a warning.
+This article governs three prerequisite checks that run on every oddkit execute{action:challenge} invocation regardless of which types matched: evidence cited, source named, and confidence signaled. Type overlays add domain-specific checks in addition to these; they do not replace them. The check vocabularies are deliberately broad (`saw`, `heard`, `read`, `observed`, `example`, `case`, `data`) because evidence has different surface forms across domains — measurements in engineering, quotes in writing, testimony in ministry. Missing base prerequisites produce explicit gap messages in the response. If this article is absent, the server proceeds with type-overlay prerequisites only and logs a warning.
 
 ---
 

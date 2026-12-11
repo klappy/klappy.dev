@@ -151,7 +151,7 @@ These files MUST be present in the baseline snapshot. The worker build fails if 
 - `canon/values/axioms.md` — The four axioms; required by `orient` and `challenge`
 - `canon/meta/writing-canon.md` — Writing Canon checklist; required by `preflight` and `validate`
 - `canon/constraints/definition-of-done.md` — Evidence requirements for completion; required by `validate` and `preflight`
-- `canon/constraints/telemetry-governance.md` — Header table and policy; required by `telemetry_policy`
+- `canon/constraints/telemetry-governance.md` — Header table and policy; required by `oddkit telemetry{action:policy}`
 - `odd/challenge/stakes-calibration.md` — The 9-mode calibration; required by `challenge`
 
 ### Canon-Only (Never Bundled)
@@ -181,7 +181,7 @@ The observability framing makes the design choice automatic: a default that hide
 
 A project KB exists because the project has its own canon. The agent searches it because the project's canon is the right answer to the project's questions. Merging the entire baseline into that search corpus inverts the design: in measured probes against `klappy/ptxprint-mcp`, the 566 baseline docs outranked the project's 21 canon docs in BM25 for queries the project's canon was authored to answer. The project KB's content was present and correct; it was simply outvoted. From the agent's seat that is operationally equivalent to the project KB not being there at all — which is exactly the unobservability the boundary is designed to remove.
 
-Scoping is a default, not a hard wall. Required-baseline still travels with every project KB — `axioms.md`, `orientation.md`, `definition-of-done.md`, `writing-canon.md`, `telemetry-governance.md`, and `stakes-calibration.md` are present in the search index for every consumer. Tools that depend on those files (orient, challenge, validate, preflight, telemetry_policy) keep working unchanged. What stops surfacing in scoped mode is the broader baseline: another project's writings, another project's session ledgers, another project's apocrypha. Those were never required for tool function — this document already classifies them as canon-only — they just happened to be inside the same baseline repo and to land in the search index by accident of co-location.
+Scoping is a default, not a hard wall. Required-baseline still travels with every project KB — `axioms.md`, `orientation.md`, `definition-of-done.md`, `writing-canon.md`, `telemetry-governance.md`, and `stakes-calibration.md` are present in the search index for every consumer. Tools that depend on those files (orient, challenge, validate, preflight, oddkit telemetry{action:policy}) keep working unchanged. What stops surfacing in scoped mode is the broader baseline: another project's writings, another project's session ledgers, another project's apocrypha. Those were never required for tool function — this document already classifies them as canon-only — they just happened to be inside the same baseline repo and to land in the search index by accident of co-location.
 
 ### Opt-In to Merged
 
@@ -191,7 +191,7 @@ When `knowledge_base_url` is unset, default behavior is unchanged: the baseline 
 
 ### Scope Applies Only to the Search Index — Not to Per-File Resolution
 
-The boundary defined here applies to the **search corpus** — the set of documents the worker BM25-indexes for ranked retrieval. It does **not** override the per-required-file resolution stack defined in §"The Resolution Stack." `oddkit_get` for a required-baseline URI still walks live-canon → bundled-baseline → fail-loud as documented. `oddkit_orient`, `oddkit_challenge`, and `oddkit_validate` still read their required governance files via the resolver, not the search index. The fact that `writings/the-intern.md` is excluded from a scoped search corpus does not mean it disappears from `oddkit_get`'s resolution surface; it means it does not compete for ranking slots against the project KB's own canon.
+The boundary defined here applies to the **search corpus** — the set of documents the worker BM25-indexes for ranked retrieval. It does **not** override the per-required-file resolution stack defined in §"The Resolution Stack." `oddkit execute{action:get}` for a required-baseline URI still walks live-canon → bundled-baseline → fail-loud as documented. `oddkit execute{action:orient}`, `oddkit execute{action:challenge}`, and `oddkit execute{action:validate}` still read their required governance files via the resolver, not the search index. The fact that `writings/the-intern.md` is excluded from a scoped search corpus does not mean it disappears from `oddkit execute{action:get}`'s resolution surface; it means it does not compete for ranking slots against the project KB's own canon.
 
 This separation is what keeps Runtime Invariant #5 (`baseline path is never user-configurable`) intact. The baseline floor — the files that must always be available regardless of caller — is unchanged. Only the search corpus, which is a derived surface assembled per-call from canon and baseline together, becomes scope-sensitive.
 
@@ -199,12 +199,12 @@ This separation is what keeps Runtime Invariant #5 (`baseline path is never user
 
 | Tool | Default when `knowledge_base_url` is set | Accepts `include_full_baseline`? |
 |---|---|---|
-| `oddkit_search` | Overlay + required-baseline | Yes |
-| `oddkit_catalog` | Overlay + required-baseline (counts and category aggregations scoped accordingly) | Yes |
-| `oddkit_preflight` | Overlay + required-baseline | Yes |
-| `oddkit_orient` | Unchanged — governance reads, not search index | No |
-| `oddkit_get` | Unchanged — per-file resolution stack | No |
-| `oddkit_challenge`, `oddkit_validate`, `oddkit_gate`, `oddkit_encode` | Unchanged — governance reads only | No |
+| `oddkit execute{action:search}` | Overlay + required-baseline | Yes |
+| `oddkit execute{action:catalog}` | Overlay + required-baseline (counts and category aggregations scoped accordingly) | Yes |
+| `oddkit execute{action:preflight}` | Overlay + required-baseline | Yes |
+| `oddkit execute{action:orient}` | Unchanged — governance reads, not search index | No |
+| `oddkit execute{action:get}` | Unchanged — per-file resolution stack | No |
+| `oddkit execute{action:challenge}`, `oddkit execute{action:validate}`, `oddkit execute{action:gate}`, `oddkit execute{action:encode}` | Unchanged — governance reads only | No |
 
 ### Cache Key Includes Scope
 
@@ -224,7 +224,7 @@ The worker build process must enforce these invariants. A build that violates an
 
 2. **Baseline schema must match canon schema.** For files that define structured data (like `stakes-calibration` mode table, `telemetry-governance` header table, encoding-type identity tables), the build runs a schema check: baseline and canon must parse to the same structure. Schema divergence fails the build. This is the invariant that would have caught PR #100 before merge.
 
-3. **Baseline SHA is recorded in worker env.** `env.BASELINE_SHA` exposes the canon commit the baseline was generated from. `oddkit_version` surfaces this. Debugging drift requires knowing which canon commit is the floor.
+3. **Baseline SHA is recorded in worker env.** `env.BASELINE_SHA` exposes the canon commit the baseline was generated from. `oddkit execute{action:version}` surfaces this. Debugging drift requires knowing which canon commit is the floor.
 
 4. **All required-baseline files enumerated in one manifest.** A single file (`workers/baseline/MANIFEST.json`) lists every file the baseline must contain. Build failures cite this manifest. Adding a new required file means updating the manifest and incrementing a migration marker.
 
@@ -246,7 +246,7 @@ Every knowledge-base-driven tool must follow these rules. Review is mechanical: 
 
 6. **Cache empty results only when the resolution stack succeeded.** The H4 bug in the PR #100 handoff — cache poisoning from 403 — is addressed here: a 403 triggers baseline fallback, not a cached empty result. Empty results are cached only when canon authoritatively returns empty (which is itself unusual and flagged).
 
-7. **Live-smoke against the MCP endpoint is mandatory pre-merge.** Internal parser tests verify parser correctness; they do not verify tool contract. The canary refactor (telemetry_policy) shipped with a broken envelope and a silently-stripped `knowledge_base_url` parameter because nothing invoked the MCP tool end-to-end pre-merge. A live-smoke test that curls the MCP endpoint and asserts the full envelope shape, `governance_source` presence, and `knowledge_base_url` override behavior is a ship-blocker. Template lives in `workers/test/canon-tool-envelope.smoke.mjs` in the oddkit repo.
+7. **Live-smoke against the MCP endpoint is mandatory pre-merge.** Internal parser tests verify parser correctness; they do not verify tool contract. The canary refactor (oddkit telemetry{action:policy}) shipped with a broken envelope and a silently-stripped `knowledge_base_url` parameter because nothing invoked the MCP tool end-to-end pre-merge. A live-smoke test that curls the MCP endpoint and asserts the full envelope shape, `governance_source` presence, and `knowledge_base_url` override behavior is a ship-blocker. Template lives in `workers/test/canon-tool-envelope.smoke.mjs` in the oddkit repo.
 
 ---
 
@@ -274,7 +274,7 @@ Every tool in the governance anti-pattern sweep (`docs/oddkit/audit/governance-a
 - The build-time schema check is added for any structured canon file the tool reads
 - A live-smoke test against the MCP endpoint passes pre-merge (template at `workers/test/canon-tool-envelope.smoke.mjs`)
 
-The canary refactor (telemetry_policy self_report_headers) was the first test of this contract. It shipped as two PRs: `klappy/oddkit#106` (original canary — governance_source + canon-fetched headers) and `klappy/oddkit#108` (completeness fix — envelope shape + knowledge_base_url schema + live smoke). The split is itself a lesson: the original PR claimed conformance to this contract but met only 2 of the 7 criteria above. Live validation against prod surfaced the gaps; the follow-up closed them. Every subsequent refactor in the sweep runs the 7-point checklist before the PR opens, not after.
+The canary refactor (oddkit telemetry{action:policy} self_report_headers) was the first test of this contract. It shipped as two PRs: `klappy/oddkit#106` (original canary — governance_source + canon-fetched headers) and `klappy/oddkit#108` (completeness fix — envelope shape + knowledge_base_url schema + live smoke). The split is itself a lesson: the original PR claimed conformance to this contract but met only 2 of the 7 criteria above. Live validation against prod surfaced the gaps; the follow-up closed them. Every subsequent refactor in the sweep runs the 7-point checklist before the PR opens, not after.
 
 ---
 
@@ -298,7 +298,7 @@ The failure modes above are how the contract handles adverse conditions. These a
 
 **Baseline capture.** Consumers of custom canons come to rely on `governance_source: "bundled"` as acceptable steady state. Instead of adding missing files to their canon, they silently accept the oddkit-hosted baseline's version. The baseline becomes de-facto canon for those consumers — exactly the DRY violation this contract exists to prevent, just shifted from code to baseline. Retraction signal: telemetry shows a persistent non-trivial share of requests returning `governance_source: "bundled"` from non-default knowledge_base_urls. Mitigation: make baseline responses come with an explicit "degraded" flag and include the reference URL in every response, not just errors.
 
-**Baseline corruption.** The build script regenerates baseline at worker build, but if the regeneration is silently wrong (GitHub returned a stale SHA, the zip was incomplete, a file got truncated), the worker ships with a corrupt baseline. Runtime canon masks this most of the time, but when canon is unreachable, the baseline takes over and serves subtly-broken governance. Retraction signal: `telemetry_policy` or `baseline_check` responses show baseline content that diverges from the canon repo at the recorded `BASELINE_SHA`. Mitigation: content-hash every required-baseline file at build time, verify the hashes match at runtime before serving.
+**Baseline corruption.** The build script regenerates baseline at worker build, but if the regeneration is silently wrong (GitHub returned a stale SHA, the zip was incomplete, a file got truncated), the worker ships with a corrupt baseline. Runtime canon masks this most of the time, but when canon is unreachable, the baseline takes over and serves subtly-broken governance. Retraction signal: `oddkit telemetry{action:policy}` or `baseline_check` responses show baseline content that diverges from the canon repo at the recorded `BASELINE_SHA`. Mitigation: content-hash every required-baseline file at build time, verify the hashes match at runtime before serving.
 
 **Schema check creates false confidence.** Passing the build-time schema check is not a guarantee of semantic correctness. A mode calibration table can be structurally valid (9 rows, correct columns) but semantically wrong (mode names misspelled, stakes descriptions contradictory). The contract as written catches structural drift but not semantic drift. The check buys less than it appears to buy. Retraction signal: a production bug ships that has canon and baseline agreeing structurally but disagreeing with the tool's behavior expectations. Mitigation: add semantic test cases per tool, exercised at build time.
 
@@ -310,9 +310,9 @@ The failure modes above are how the contract handles adverse conditions. These a
 
 This doc ships `tier: 1, status: draft`. It graduates to `status: active` when:
 
-- The canary refactor (telemetry_policy) lands following this contract
+- The canary refactor (oddkit telemetry{action:policy}) lands following this contract
 - The baseline manifest is populated and the build-time schema check is in place
-- At least two tools (telemetry_policy + validate) return `governance_source` in their envelopes
+- At least two tools (oddkit telemetry{action:policy} + validate) return `governance_source` in their envelopes
 - The `oddkit_baseline_check` probe ships and returns the manifest-compliance report for the standard baseline URL
 - Error envelopes for the fail-loud tier include the full `resolution` block (what's missing, what tool needs it, reference content URL, is-default-canon flag)
 - The refactor template in the audit doc is updated to require conformance

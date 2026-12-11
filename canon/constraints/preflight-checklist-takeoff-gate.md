@@ -25,7 +25,7 @@ status: active
 
 ## Summary — Preflight Is the Gate, Not the Ritual
 
-`canon/bootstrap/flight-deck-model` names preflight as an instrument: "the preflight fires before work, every time, regardless of how capable the session feels; capability is precisely when checklists are skipped." `canon/bootstrap/model-operating-contract` operationalizes the pieces — `oddkit_time` first every turn, fetch the operating contract on the first substantive turn, search canon before asking, say so when canon is unreachable. What was missing was a single named gate that binds those pieces into a pass/fail condition for takeoff.
+`canon/bootstrap/flight-deck-model` names preflight as an instrument: "the preflight fires before work, every time, regardless of how capable the session feels; capability is precisely when checklists are skipped." `canon/bootstrap/model-operating-contract` operationalizes the pieces — `oddkit execute{action:time}` first every turn, fetch the operating contract on the first substantive turn, search canon before asking, say so when canon is unreachable. What was missing was a single named gate that binds those pieces into a pass/fail condition for takeoff.
 
 This constraint supplies it. The failure it exists to prevent is the one the operator observed all week: dispatched flights (notably Code-substrate sessions) that carried zero MCP connectors, could not reach canon at all, and flew anyway — governing themselves from recall while reporting confident completions. That is silent substitution (`flight-deck-model`) with the manual physically absent, and it is exactly the state a preflight gate is supposed to refuse.
 
@@ -37,7 +37,7 @@ The gate is five checks. Any failure aborts the flight. A passed flight declares
 
 Run all five before producing any artifact. Never satisfy an item from cache, memory, or inference — an item is green only when observed live this flight.
 
-1. **Clock.** `oddkit_time` succeeds and returns `server_time`. Time is observed, never inferred (`canon/observations/time-blindness-axiom-violation`). If the clock cannot be read, say so; do not guess the date.
+1. **Clock.** `oddkit execute{action:time}` succeeds and returns `server_time`. Time is observed, never inferred (`canon/observations/time-blindness-axiom-violation`). If the clock cannot be read, say so; do not guess the date.
 2. **Canon reachable.** Fetch `klappy://canon/bootstrap/model-operating-contract` via oddkit and confirm it resolves. Unreachable → **ABORT**. This is the check that silently failed all week: flights with no MCP connectors flew without canon. Access is not enforcement; a manual you cannot open does not govern you.
 3. **Tools present.** The specific connectors this task needs are actually available — GitAuth to push, Shopify for store work, the AMS wire to message a peer, and so on. Missing a required tool → abort, or narrow scope to what the available tools support and say so explicitly. Never pretend a tool's result.
 4. **Tier correct.** The running model matches the task's required tier. A task scoped to a high-tier model must not be silently flown by a lower one; if the tier is wrong, abort or renegotiate scope out loud.

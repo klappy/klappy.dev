@@ -102,7 +102,7 @@ Context breaks are not about changing the reviewer's capability. They are about 
 
 **Temporal.** Sleep on it. Step away for hours. Return when the draft reads like something someone else wrote. The human version of context flush. For multi-day projects this is often sufficient and often free.
 
-**Architectural.** Spin up a fresh session with a single purpose: validate this artifact against this governance. The new session has no creation memory. Same model. Same canon. Different context. For AI workflows this is the most scalable form and directly maps to the `oddkit_validate` tool's intended use.
+**Architectural.** Spin up a fresh session with a single purpose: validate this artifact against this governance. The new session has no creation memory. Same model. Same canon. Different context. For AI workflows this is the most scalable form and directly maps to the `oddkit execute{action:validate}` tool's intended use.
 
 **Social.** Hand the artifact to another human. The colleague who wasn't in the room catches what the participants cannot. Most traditional code review is this form.
 
@@ -147,7 +147,7 @@ exploration → planning → execution → [context break] → validation → (a
 
 The `iterate` arrow returns to execution with a new scope derived from validation findings. The `pivot` arrow returns to planning when validation reveals the plan itself was flawed. The `accept` arrow ends the sequence. The `[context break]` between execution and validation is not decorative — it is the mechanism that gives validation its independence from the creation it is evaluating.
 
-Each transition is a gate. Each mode has its own boundaries. The cognitive rhythm in oddkit (`orient`, `search`, `gate`, `challenge`, `preflight`, `validate`) already reflects this — the existence of `oddkit_validate` as a distinct tool is prior evidence that validation is a distinct mode, even though canon had not yet named it as such.
+Each transition is a gate. Each mode has its own boundaries. The cognitive rhythm in oddkit (`orient`, `search`, `gate`, `challenge`, `preflight`, `validate`) already reflects this — the existence of `oddkit execute{action:validate}` as a distinct tool is prior evidence that validation is a distinct mode, even though canon had not yet named it as such.
 
 ---
 
@@ -185,17 +185,17 @@ Validation as a distinct phase is not new. What this canon contributes is its in
 
 **Agile retrospectives** institutionalize periodic review of produced work. The whole-artifact-before-findings obligation echoes the retrospective convention of reviewing the sprint before planning the next. What this canon adds is the frame that validation is not a time-based ritual but a mode — it happens whenever execution produces something, not on a fixed cadence.
 
-**What is specific to ODD.** The integration with exploration/planning/execution as a four-mode system with formal non-collapse obligations is specific. So is the Theory of Constraints framing that ties validation discipline to operator-attention throughput, and the `oddkit_validate` tool's built-in enforcement of the mode's shape (requires artifact references, returns VERIFIED or NEEDS_ARTIFACTS, does not return questions). These are not re-inventions of QA or PDCA — they are the specific operationalization of validation inside a canon-driven, model-collaborator workflow where the operator's attention is the scarce resource.
+**What is specific to ODD.** The integration with exploration/planning/execution as a four-mode system with formal non-collapse obligations is specific. So is the Theory of Constraints framing that ties validation discipline to operator-attention throughput, and the `oddkit execute{action:validate}` tool's built-in enforcement of the mode's shape (requires artifact references, returns VERIFIED or NEEDS_ARTIFACTS, does not return questions). These are not re-inventions of QA or PDCA — they are the specific operationalization of validation inside a canon-driven, model-collaborator workflow where the operator's attention is the scarce resource.
 
 **Retraction condition.** This canon should be revised if: (a) a four-mode framing creates more collapse opportunities than it prevents in practice, (b) a validator role distinct from executor role proves impractical for single-operator workflows, or (c) prior-art sources reveal a more precise distinction we should inherit. Until then, treat as a working operationalization, not a final one.
 
 ---
 
-## Applied to `oddkit_validate`
+## Applied to `oddkit execute{action:validate}`
 
-The `oddkit_validate` tool already encodes this mode in its contract. Its input is a completion claim with artifact references. Its output is VERIFIED or NEEDS_ARTIFACTS. The call signature enforces separation: validation requires an artifact to exist and a claim about it, and produces a judgment. There is no shape in the tool for "validate a thing that is partially built" — that is by design.
+The `oddkit execute{action:validate}` tool already encodes this mode in its contract. Its input is a completion claim with artifact references. Its output is VERIFIED or NEEDS_ARTIFACTS. The call signature enforces separation: validation requires an artifact to exist and a claim about it, and produces a judgment. There is no shape in the tool for "validate a thing that is partially built" — that is by design.
 
-When `oddkit_validate` returns NEEDS_ARTIFACTS, the correct move is to produce the artifacts, then re-validate. The incorrect move is to surface the NEEDS_ARTIFACTS response to the operator as a question asking whether the artifacts are required. Validation's output is a finding; the builder acts on the finding. This is the same pattern as `oddkit_challenge` in execution — challenge prompts are not questions to relay, they are pressure-tests to absorb.
+When `oddkit execute{action:validate}` returns NEEDS_ARTIFACTS, the correct move is to produce the artifacts, then re-validate. The incorrect move is to surface the NEEDS_ARTIFACTS response to the operator as a question asking whether the artifacts are required. Validation's output is a finding; the builder acts on the finding. This is the same pattern as `oddkit execute{action:challenge}` in execution — challenge prompts are not questions to relay, they are pressure-tests to absorb.
 
 ---
 

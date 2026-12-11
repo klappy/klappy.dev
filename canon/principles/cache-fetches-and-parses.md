@@ -72,7 +72,7 @@ Every module-level cache of a microsecond derivation pays four costs that rebuil
 
 **URL-keyed invalidation.** The cache must key on `knowledgeBaseUrl` so overrides don't read stale data. Every consumer site must remember to pass the URL. Every cache-check branch must test equality and invalidate on mismatch. Miss one consumer, get stale data. Miss one equality check, get subtle override bugs.
 
-**cleanup_storage wiring.** The `oddkit_cleanup_storage` action must reset the cache to `null` alongside every other cache. Forget the reset, leak memory across cleanup calls. Add a new cache, forget to add its reset entry, create an invisible divergence between `cleanup_storage`'s contract ("all caches cleared") and its behavior.
+**cleanup_storage wiring.** The `oddkit execute{action:cleanup_storage}` action must reset the cache to `null` alongside every other cache. Forget the reset, leak memory across cleanup calls. Add a new cache, forget to add its reset entry, create an invisible divergence between `cleanup_storage`'s contract ("all caches cleared") and its behavior.
 
 **Drift risk when source data changes.** If the parse product is updated (e.g., during live canon-refresh work, or at test boundaries), the derived cache must also be invalidated. Every derivation chain must be walked to find every downstream cache. Miss one, ship with data from two different canon states simultaneously.
 

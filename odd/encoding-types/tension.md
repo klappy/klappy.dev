@@ -12,7 +12,7 @@ epoch: E0009
 date: 2026-06-24
 derives_from: "canon/definitions/dolcheo-vocabulary.md, odd/encoding-types/how-to-write-encoding-types.md, canon/principles/quality-attributes-are-in-tension.md, canon/principles/prompt-over-code.md"
 complements: "odd/encoding-types/observation.md, odd/encoding-types/decision.md, odd/encoding-types/learning.md, odd/encoding-types/constraint.md, odd/encoding-types/handoff.md, odd/encoding-types/encode.md, odd/encoding-types/open.md, odd/encoding-types/how-to-write-encoding-types.md, odd/encoding-types/serialization-format.md"
-governs: "oddkit_encode parsing and quality scoring for type T (derived/second-order)"
+governs: "oddkit execute{action:encode} parsing and quality scoring for type T (derived/second-order)"
 status: active
 target_repo: "outcomes-driven-development"
 ---
@@ -62,7 +62,7 @@ T	{title}	{body}	{between}	{kind}	{status}
 Example:
 
 ```
-T	Per-artifact encode output vs observed batch collapse	Canon requires oddkit_encode to return a per-artifact array for batched input; an observed run collapsed six prefix-tagged artifacts into one Decision blob.	canon/definitions/dolcheo-vocabulary#tool-level-implication, encode-run-2026-06-24	drift	open — closes when the tool ships per-artifact output, or the requirement is retracted
+T	Per-artifact encode output vs observed batch collapse	Canon requires oddkit execute{action:encode} to return a per-artifact array for batched input; an observed run collapsed six prefix-tagged artifacts into one Decision blob.	canon/definitions/dolcheo-vocabulary#tool-level-implication, encode-run-2026-06-24	drift	open — closes when the tool ships per-artifact output, or the requirement is retracted
 ```
 
 ---

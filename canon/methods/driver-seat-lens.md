@@ -22,7 +22,7 @@ target_repo: "outcomes-driven-development"
 > Before a plan binds, one planning seat reads the whole design set as the
 > agent who will have to drive it, and changes the documents until the system
 > is legible, coherent, and cheap from that seat. The lens is the constructive
-> twin of `oddkit_challenge`: challenge finds what is wrong; the lens finds
+> twin of `oddkit execute{action:challenge}`: challenge finds what is wrong; the lens finds
 > what is missing. It runs on every unit of work above the trivial, and on
 > every revision of such a plan; it leaves a delta receipt naming what changed
 > and what was considered and rejected. A lens that leaves no delta was not
@@ -72,7 +72,7 @@ two things:
    and why; for each thing it considered and rejected, one line naming it and
    the reason; and a picture of the system as one thing, not as a parts list.
 
-**Order.** The lens runs *before* `oddkit_challenge`. The lens finds what is
+**Order.** The lens runs *before* `oddkit execute{action:challenge}`. The lens finds what is
 missing; the challenge then finds what is wrong with the plan the lens left.
 Running them the other way spends challenge's questions on a plan about to
 be rewritten.
@@ -172,7 +172,7 @@ row; canon does not change.
 
 ## VERIFICATION — How Compliance Is Proven
 
-- A planning seat can `oddkit_get klappy://canon/methods/driver-seat-lens`
+- A planning seat can `oddkit execute{action:get} klappy://canon/methods/driver-seat-lens`
   and observe the prompt verbatim plus when and on what to run it.
 - An adopter's pre-execution check can be run on a scoped work unit and
   observed to pass only with a delta receipt present or an explicit

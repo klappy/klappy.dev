@@ -18,6 +18,22 @@ This changelog tracks changes to the **Canon pack** as a whole.
 The Canon uses **pack-level versioning** (one version number) rather than per-file versioning.
 Per-file versions are intentionally omitted to reduce ceremony and prevent metadata rot.
 
+## 0.46.0 — 2026-12-11
+
+**Instructions name oddkit's three-tool surface — `oddkit_*` calls become `execute{action}`**
+
+oddkit's S1 tool ceiling (klappy/oddkit#224) lists only `docs`, `execute` and `telemetry`. MCP clients call only listed tools, so canon that tells agents to "run `oddkit_time`" would point at a tool that is no longer shown once oddkit main is promoted. The old names keep answering for one release through a server-side rewrite; this release moves the instructions before that window closes.
+
+### Changed — Tool names in instructions
+
+- `oddkit_<action>` → `oddkit execute{action:<action>}` for orient, challenge, gate, encode, search, get, resolve, audit, catalog, validate, preflight, version, cleanup_storage and time; `telemetry_public` / `telemetry_policy` → `oddkit telemetry{action:public|policy}`. Same wording as the merged kitchens#39 sweep.
+- Scope: `canon/bootstrap` (boarding passes, model operating contract), `canon/constraints`, `canon/principles`, `canon/methods`, `canon/definitions`, `odd/` encoding and challenge types, gate and challenge pages, `docs/agents`, `docs/orchestrator`, `skills/`. Line counts are unchanged, so `#N` line cites still hold.
+- Left alone: ledgers, handoffs, observations, case studies, journals, `docs/oddkit/tools/` (the per-tool reference pages need a restructure, not a rename), lines that describe the rename itself, and usage-count tables.
+
+### Depends on
+
+- klappy/oddkit#241 — restores the clock as `execute {action: "time"}`; main currently has no route to it.
+
 ## 0.45.0 — 2026-10-10
 
 **Progress Over Perfection — the stance scattered across nine documents gets its principle**

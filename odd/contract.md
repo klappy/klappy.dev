@@ -136,15 +136,15 @@ OddKit is the primary interface for epistemic routing in ODD. It replaces the pr
 
 | Tool | Purpose | Replaces |
 |------|---------|----------|
-| `oddkit_orient` | Assess epistemic mode, surface unresolved items | Attempt registration context |
-| `oddkit_challenge` | Pressure-test claims against canon constraints | Manual review checklists |
-| `oddkit_gate` | Check transition readiness between modes | Attempt finalization gates |
-| `oddkit_encode` | Record decisions as durable artifacts | Manual decision logging |
-| `oddkit_search` | Find relevant canon by meaning | Directory-based navigation |
-| `oddkit_validate` | Verify completion claims against required artifacts | Manual evidence checking |
-| `oddkit_get` | Fetch specific canonical documents by URI | File path lookups |
-| `oddkit_catalog` | List available documentation | Directory listings |
-| `oddkit_preflight` | Pre-implementation constraint check | Kickoff checklists |
+| `oddkit execute{action:orient}` | Assess epistemic mode, surface unresolved items | Attempt registration context |
+| `oddkit execute{action:challenge}` | Pressure-test claims against canon constraints | Manual review checklists |
+| `oddkit execute{action:gate}` | Check transition readiness between modes | Attempt finalization gates |
+| `oddkit execute{action:encode}` | Record decisions as durable artifacts | Manual decision logging |
+| `oddkit execute{action:search}` | Find relevant canon by meaning | Directory-based navigation |
+| `oddkit execute{action:validate}` | Verify completion claims against required artifacts | Manual evidence checking |
+| `oddkit execute{action:get}` | Fetch specific canonical documents by URI | File path lookups |
+| `oddkit execute{action:catalog}` | List available documentation | Directory listings |
+| `oddkit execute{action:preflight}` | Pre-implementation constraint check | Kickoff checklists |
 
 These tools are self-describing via MCP. Do not hardcode tool names or parameters — the MCP server advertises the current API.
 

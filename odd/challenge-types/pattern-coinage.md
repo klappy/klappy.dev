@@ -11,7 +11,7 @@ tags: ["odd", "oddkit", "challenge", "challenge-type", "pattern-coinage", "writi
 epoch: E0008
 date: 2026-04-16
 derives_from: "canon/constraints/epistemic-challenge.md, odd/challenge-types/how-to-write-challenge-types.md"
-governs: "oddkit_challenge behavior for pattern-coinage claims — naming novel patterns or concepts"
+governs: "oddkit execute{action:challenge} behavior for pattern-coinage claims — naming novel patterns or concepts"
 status: active
 target_repo: "outcomes-driven-development"
 ---

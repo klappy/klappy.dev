@@ -110,7 +110,7 @@ Once connected, you can talk to Claude naturally — say "orient me on this idea
 
 ## The 11 tools
 
-oddkit exposes 11 tools across all interfaces. The CLI uses a space separator (`oddkit orient`), MCP uses an underscore (`oddkit_orient`). Everything else — arguments, behavior, output shape — is identical.
+oddkit exposes 11 tools across all interfaces. The CLI uses a space separator (`oddkit orient`), MCP uses an underscore (`oddkit execute{action:orient}`). Everything else — arguments, behavior, output shape — is identical.
 
 ### Epistemic workflow
 

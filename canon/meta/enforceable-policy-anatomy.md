@@ -132,7 +132,7 @@ checkable: derive the code from the mandate (self-building), and cite the mandat
 4. **The ENFORCEMENT names the enforcer** by kind and location. No unnamed "should be enforced."
 5. **The VERIFICATION closes the policy-first loop** — code cites the mandate, and the mandate is
    buildable. Both are required, not aspirational.
-6. **The mandate bounds its own claim.** Adversarial validation (`oddkit_challenge`) of a tier-1
+6. **The mandate bounds its own claim.** Adversarial validation (`oddkit execute{action:challenge}`) of a tier-1
    mandate will press six things every author should pre-empt: (a) *signal confidence* — separate
    observed fact (the WHY/failure) from proposed-but-unbuilt design (the ENFORCEMENT); (b) *bound
    the claim* — state the scope and the falsifier ("if X still happens after the enforcer is green,

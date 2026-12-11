@@ -64,7 +64,7 @@ Standard oddkit frontmatter with these conventions for best results:
 |---|---|
 | uri | `klappy://odd/challenge-types/{slug}` |
 | tags | Must include `challenge-type` — this is the discovery tag |
-| governs | Should reference `oddkit_challenge behavior for type {slug}` |
+| governs | Should reference `oddkit execute{action:challenge} behavior for type {slug}` |
 | derives_from | Should include `canon/constraints/epistemic-challenge.md` |
 | fallback | Optional boolean — see Fallback Behavior |
 
@@ -327,7 +327,7 @@ What follows are three worked patterns. The point is not that these are the only
 A domain steward does not need to invent a taxonomy from scratch with a blank template. The fastest path is:
 
 1. **Point oddkit at the target KB** via `canon_url`.
-2. **Read the meta governance doc** (this document) via `oddkit_get`.
+2. **Read the meta governance doc** (this document) via `oddkit execute{action:get}`.
 3. **Gather three to five examples of the KB's own best work** — essays, papers, notes, decisions, whatever the KB produces.
 4. **Ask an LLM (with oddkit access) to study the examples and name the claim patterns** the work actually makes and the failure modes a good reviewer would pressure-test.
 5. **Draft type articles from the named patterns**, using this document as the extraction-contract template. The LLM can produce first drafts; the steward reviews and corrects the vocabulary.
@@ -405,7 +405,7 @@ Without this, governance doc edits require worker isolate recycle to take effect
 
 ## Discoverability
 
-This article exists so that any search for "how to write challenge type," "custom challenge type," "add new challenge type," "challenge governance template," "challenge extension format," or "extend oddkit_challenge" surfaces this guide.
+This article exists so that any search for "how to write challenge type," "custom challenge type," "add new challenge type," "challenge governance template," "challenge extension format," or "extend oddkit execute{action:challenge}" surfaces this guide.
 
 ---
 
@@ -415,4 +415,4 @@ This article exists so that any search for "how to write challenge type," "custo
 - [Epistemic Challenge](klappy://canon/epistemic-challenge) — the operating constraints this tool operationalizes
 - [Prompt Over Code](klappy://canon/principles/prompt-over-code) — the principle this entire mechanism implements
 - [Vodka Architecture](klappy://canon/principles/vodka-architecture) — why the server stays thin
-- [oddkit_challenge tool](oddkit://tools/challenge) — the tool this governance shapes
+- [oddkit execute{action:challenge} tool](oddkit://tools/challenge) — the tool this governance shapes

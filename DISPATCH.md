@@ -10,7 +10,7 @@ See `canon/methods/dispatch-paths.md` for the two dispatch classes (assistant-or
 
 Before ANY work, every flight runs preflight and passes all five items. Each item is green only when **observed live this flight** — never from cache, memory, or inference.
 
-1. **Clock** — `oddkit_time` succeeds and returns `server_time`.
+1. **Clock** — `oddkit execute{action:time}` succeeds and returns `server_time`.
 2. **Canon reachable** — fetch `klappy://canon/bootstrap/model-operating-contract` via oddkit and confirm it resolves. **Unreachable → ABORT.** This is the failure that grounded the fleet all week: dispatched Code flights carried zero MCP connectors, could not reach canon, and flew anyway on recall.
 3. **Tools present** — the specific connectors this task needs (GitAuth to push, Shopify for store work, the AMS wire to reach a peer, etc.) are actually available. Missing → abort, or narrow scope to what the present tools support and say so explicitly.
 4. **Tier correct** — the running model matches the task's required tier.

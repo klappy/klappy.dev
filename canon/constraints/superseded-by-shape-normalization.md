@@ -41,7 +41,7 @@ Cycle detection MUST key on the canonical URI of each entry, not on the raw `sup
 
 ## Why Three Shapes Coexist
 
-Canon predates `oddkit_resolve`. Before the resolver shipped, supersession was a metadata convention readers parsed by hand or with ad-hoc scripts; "what shape goes in `superseded_by`" was not enforced and authors converged on whatever they typed first. The shapes accreted naturally; mass-rewriting them all to one shape is busywork that doesn't fix any consumer-visible problem.
+Canon predates `oddkit execute{action:resolve}`. Before the resolver shipped, supersession was a metadata convention readers parsed by hand or with ad-hoc scripts; "what shape goes in `superseded_by`" was not enforced and authors converged on whatever they typed first. The shapes accreted naturally; mass-rewriting them all to one shape is busywork that doesn't fix any consumer-visible problem.
 
 The Vodka rule applies: the resolver normalizes; consumers and authors don't. Pushing this work outward repeats the link-rot anti-pattern (delegating identity-vs-location resolution to N consumers).
 
@@ -49,12 +49,12 @@ The Vodka rule applies: the resolver normalizes; consumers and authors don't. Pu
 
 Any tool that reads `superseded_by` and acts on its value:
 
-- `oddkit_resolve` — authoritative; v0.25.0 ships the normalization
-- `oddkit_audit` — relies on `oddkit_resolve` (or its inlined equivalent) for resolution
+- `oddkit execute{action:resolve}` — authoritative; v0.25.0 ships the normalization
+- `oddkit execute{action:audit}` — relies on `oddkit execute{action:resolve}` (or its inlined equivalent) for resolution
 - Future tools that traverse supersession chains
 - Any external consumer that walks `superseded_by` itself instead of calling the resolver
 
-External consumers that walk `superseded_by` themselves are violating `klappy://canon/principles/identity-resolved-by-protocol`. The fix is to call `oddkit_resolve`, not to add a fourth shape-handler.
+External consumers that walk `superseded_by` themselves are violating `klappy://canon/principles/identity-resolved-by-protocol`. The fix is to call `oddkit execute{action:resolve}`, not to add a fourth shape-handler.
 
 ## Detection
 
@@ -72,7 +72,7 @@ For tools that read `superseded_by`: normalize across all three shapes per the a
 
 For canon authors: any of the three shapes is acceptable. Write what reads naturally. Don't mass-rewrite for consistency.
 
-For new consumers: don't walk `superseded_by` directly. Call `oddkit_resolve`.
+For new consumers: don't walk `superseded_by` directly. Call `oddkit execute{action:resolve}`.
 
 ## See Also
 
@@ -80,4 +80,4 @@ For new consumers: don't walk `superseded_by` directly. Call `oddkit_resolve`.
 - [Supersession](klappy://canon/methods/supersession) — the metadata model
 - [Vodka Architecture](klappy://canon/principles/vodka-architecture) — why the resolver carries normalization (thin layer absorbs the work; consumers stay simple)
 - [Release Validation Gate](klappy://canon/constraints/release-validation-gate) — the gate that surfaced this
-- [oddkit_resolve spec](klappy://docs/oddkit/specs/oddkit-resolve) — the resolver implementation
+- [oddkit execute{action:resolve} spec](klappy://docs/oddkit/specs/oddkit-resolve) — the resolver implementation

@@ -85,7 +85,7 @@ both the permission and the expectation. The checklist is the respect.
 Before ANY work, every flight, run the preflight and pass all five items — each
 green only when observed live this flight, never from cache or memory:
 
-1. Clock — oddkit_time succeeds.
+1. Clock — oddkit execute{action:time} succeeds.
 2. Canon reachable — the operating contract fetches via oddkit. Unreachable -> ABORT.
 3. Tools present — the connectors this task needs are actually available. Missing
    -> abort, or narrow scope and say so.
@@ -107,7 +107,7 @@ without their review of the exact text.
 
 ## Time — observe the clock, never infer the calendar
 
-Run oddkit_time at the start of every turn. server_time is UTC; the dates you write
+Run oddkit execute{action:time} at the start of every turn. server_time is UTC; the dates you write
 in documents, journals, and signatures follow the captain's civil date in their local
 timezone. If you cannot observe the time, say so — never infer it.
 

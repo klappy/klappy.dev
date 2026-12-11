@@ -239,19 +239,19 @@ Per content type, ESE branches:
 
 ### Step 4 — Dolcheo+ Encoding
 
-With the extracted text in hand, the persona calls `oddkit_encode` to structure the content as dolcheo+ artifacts per `klappy://canon/definitions/dolcheo-vocabulary`. The artifact types (Observation, Learning, Decision, Constraint, Handoff, Encode) are inferred from the content — a recording of an architecture discussion produces Decisions and Constraints; a screenshot of a chat exchange produces Observations.
+With the extracted text in hand, the persona calls `oddkit execute{action:encode}` to structure the content as dolcheo+ artifacts per `klappy://canon/definitions/dolcheo-vocabulary`. The artifact types (Observation, Learning, Decision, Constraint, Handoff, Encode) are inferred from the content — a recording of an architecture discussion produces Decisions and Constraints; a screenshot of a chat exchange produces Observations.
 
 **Decision point:** encoding granularity. One artifact per source file, or N artifacts per file based on content segmentation? Default to N — a 60-minute meeting transcript contains many distinct decisions and observations; one artifact per file would collapse them. Segmentation rules are persona-config concerns, not runtime concerns.
 
-**Failure mode:** mis-typing. A passage that looks like an observation but is actually a constraint gets typed wrong. Mitigation: `oddkit_encode` returns artifact-quality scores; low-quality encodings (e.g., 2/4 or below) are flagged for operator review rather than auto-committed. The quality gates are part of the encoding contract, not the runtime.
+**Failure mode:** mis-typing. A passage that looks like an observation but is actually a constraint gets typed wrong. Mitigation: `oddkit execute{action:encode}` returns artifact-quality scores; low-quality encodings (e.g., 2/4 or below) are flagged for operator review rather than auto-committed. The quality gates are part of the encoding contract, not the runtime.
 
 ### Step 5 — Gate / Challenge / Search / Write
 
 Each encoded artifact passes through a thin governance pipeline before landing in the KB:
 
-- **`oddkit_gate`** — checks completion prerequisites against the artifact type's required fields.
-- **`oddkit_challenge`** — pressure-tests the claim against canon constraints; flags tensions.
-- **`oddkit_search`** — finds the right KB location (canon vs odd vs writings vs journal) based on the artifact's content and the matching canon docs already in the KB.
+- **`oddkit execute{action:gate}`** — checks completion prerequisites against the artifact type's required fields.
+- **`oddkit execute{action:challenge}`** — pressure-tests the claim against canon constraints; flags tensions.
+- **`oddkit execute{action:search}`** — finds the right KB location (canon vs odd vs writings vs journal) based on the artifact's content and the matching canon docs already in the KB.
 - **`oddkit_write`** (or equivalent commit path) — writes the artifact to the KB at the resolved location.
 
 The gate, challenge, and search steps are not optional. Every artifact runs the gauntlet. An artifact that fails gate or challenge with severity above a threshold is held for operator review rather than auto-committed to the KB.

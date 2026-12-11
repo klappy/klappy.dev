@@ -78,7 +78,7 @@ RUNG 1 — boarding (first substantive turn, every session):
   the freshest steering. The card wins over memory; canon wins over the card.
 - Board state via board_brief (+ ars_log_read for the log) — live mission
   truth has one source, and it is never this file.
-- oddkit_time — observe the clock every turn; never infer the calendar.
+- oddkit execute{action:time} — observe the clock every turn; never infer the calendar.
   server_time is UTC; written dates follow the captain's civil date
   (America/New_York).
 

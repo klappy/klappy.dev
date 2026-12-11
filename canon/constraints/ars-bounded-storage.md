@@ -335,7 +335,7 @@ can be run against its governed code, not just read.
 
 ## Scope of the Claim, Confidence, Alternatives, and Residual Risk
 
-Adversarial validation (`oddkit_challenge`, mode `canon-tier-1`, 2026-07-17) surfaced no canon
+Adversarial validation (`oddkit execute{action:challenge}`, mode `canon-tier-1`, 2026-07-17) surfaced no canon
 tensions but flagged that a tier-1 constraint must bound its own claim. It does so here.
 
 **Scope of the claim.** These policies eliminate the write-freeze *class* **at the storage

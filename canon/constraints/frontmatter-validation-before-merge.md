@@ -68,7 +68,7 @@ This constraint is implemented as a CI gate. The implementation is:
   PyYAML, no external dependencies beyond the standard library + pyyaml.
 - **Workflow**: `.github/workflows/canon-quality.yml` runs the validator as
   the **`frontmatter`** job on every PR and push that touches `writings/**`.
-  Runs in parallel with the reference-integrity audit (`oddkit_audit`).
+  Runs in parallel with the reference-integrity audit (`oddkit execute{action:audit}`).
 - **Enforcement mode**: **hard-block from day one**. The schema is
   unambiguous; the renderer's failure mode is silent-drop with no operator
   signal; canon mandates this gate "No Exceptions". There is no soft-block

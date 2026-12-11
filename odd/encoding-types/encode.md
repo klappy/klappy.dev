@@ -12,7 +12,7 @@ epoch: E0008.3
 date: 2026-04-19
 derives_from: "canon/definitions/dolcheo-vocabulary.md, docs/oddkit/proactive/dolche-vocabulary.md, docs/oddkit/proactive/encode-does-not-persist.md"
 complements: "odd/encoding-types/decision.md, odd/encoding-types/observation.md, odd/encoding-types/learning.md, odd/encoding-types/constraint.md, odd/encoding-types/handoff.md, odd/encoding-types/open.md"
-governs: "oddkit_encode parsing and quality scoring for type E"
+governs: "oddkit execute{action:encode} parsing and quality scoring for type E"
 status: active
 target_repo: "outcomes-driven-development"
 ---
@@ -25,7 +25,7 @@ target_repo: "outcomes-driven-development"
 
 ## Summary — The Self-Audit Layer
 
-Encode tracks the crystallization work itself. Every time `oddkit_encode` runs, it takes one or more DOLCHEO artifacts and structures them — producing a quality score, a persistence flag, and suggestions for improvement. Recording the Encode event as its own entry closes the loop between "discussed" and "captured." A ledger with five Decisions and zero Encodes says the decisions were mentioned but never formally processed. A ledger with Encodes but no corresponding saves says crystallization happened and the artifacts were lost in the response stream (see `docs/oddkit/proactive/encode-does-not-persist.md`). Both gaps are visible from the E entries alone.
+Encode tracks the crystallization work itself. Every time `oddkit execute{action:encode}` runs, it takes one or more DOLCHEO artifacts and structures them — producing a quality score, a persistence flag, and suggestions for improvement. Recording the Encode event as its own entry closes the loop between "discussed" and "captured." A ledger with five Decisions and zero Encodes says the decisions were mentioned but never formally processed. A ledger with Encodes but no corresponding saves says crystallization happened and the artifacts were lost in the response stream (see `docs/oddkit/proactive/encode-does-not-persist.md`). Both gaps are visible from the E entries alone.
 
 ---
 

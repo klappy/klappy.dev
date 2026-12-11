@@ -151,7 +151,7 @@ Illustration, not binding. A future metaphor adds a column.
 
 ## VERIFICATION — How Compliance Is Proven
 
-- A seat drafting any `canon/**` document can `oddkit_get
+- A seat drafting any `canon/**` document can `oddkit execute{action:get}
   klappy://canon/constraints/canon-is-metaphor-agnostic` and observe which
   sections may carry metaphor vocabulary and which may not.
 - A reviewer can cover a document's Example Applications section and observe

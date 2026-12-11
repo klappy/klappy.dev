@@ -36,7 +36,7 @@ target_repo: "outcomes-driven-development"
 
 ## Summary — The Section Routes; the Body Governs
 
-A reader, human or model, sees a document's title, blockquote, and Simple Rules and has to decide: load the body, skip it, or put it down. The section exists only to make that decision correctly and cheaply. It is not a second summary and it does not grant or forbid actions. Nine lines, one sentence each, placed right after the blockquote. `oddkit_get section: "Simple Rules"` returns the section by itself, so routers read it without the body.
+A reader, human or model, sees a document's title, blockquote, and Simple Rules and has to decide: load the body, skip it, or put it down. The section exists only to make that decision correctly and cheaply. It is not a second summary and it does not grant or forbid actions. Nine lines, one sentence each, placed right after the blockquote. `oddkit execute{action:get} section: "Simple Rules"` returns the section by itself, so routers read it without the body.
 
 Pilots on six boarding docs (kitchen `rail/1-ordered/2026-09-23-simple-rules-sidecar`, RESULTS.md and RESULTS-2.md) found a rules-only Sonnet reader matched the full-doc reader 50/54 times while reading 74–92% fewer bytes. Every miss traced back to a template ambiguity, a soft edge in the doc, or a scenario gap. None came from the lines being too short.
 

@@ -103,15 +103,15 @@ Same architectural answer applies to other surfaces where state is expressed as 
 - **Glossary entries** that reference defining articles.
 - **Navigation menus** that hardcode current canonical paths.
 
-Each of those is a cached projection of state. Each rots independently. The fix is the same — move the projection into the protocol layer. v1 of this principle ships only with link rot fixed via `oddkit_resolve`. The other surfaces become deferred work; when their pain is acute, the principle's prior application gives the architectural answer.
+Each of those is a cached projection of state. Each rots independently. The fix is the same — move the projection into the protocol layer. v1 of this principle ships only with link rot fixed via `oddkit execute{action:resolve}`. The other surfaces become deferred work; when their pain is acute, the principle's prior application gives the architectural answer.
 
 ## What This Demands
 
 Of authors: write identity, not location. `klappy://` URIs only.
 
-Of canon governance: ban hardcoded location patterns at lint time (`oddkit_audit` — separate spec) so the principle is mechanically enforced.
+Of canon governance: ban hardcoded location patterns at lint time (`oddkit execute{action:audit}` — separate spec) so the principle is mechanically enforced.
 
-Of the protocol (oddkit): provide one canonical resolution surface (`oddkit_resolve` — separate spec). Be partial-data-compliant. Be supersession-aware. Be backward-compatible.
+Of the protocol (oddkit): provide one canonical resolution surface (`oddkit execute{action:resolve}` — separate spec). Be partial-data-compliant. Be supersession-aware. Be backward-compatible.
 
 Of consumers: call the resolver. Don't parse URIs. Don't maintain private indexes. Render whatever the resolver returns.
 
@@ -120,8 +120,8 @@ Of consumers: call the resolver. Don't parse URIs. Don't maintain private indexe
 - [Anti-Cache Lying](klappy://odd/constraint/anti-cache-lying) — the parent constraint this principle extends
 - [Supersession](klappy://canon/methods/supersession) — the metadata this principle activates
 - [Ritual Is a Smell](klappy://canon/principles/ritual-is-a-smell) — why discipline alone isn't enough
-- [oddkit_resolve](klappy://docs/oddkit/specs/oddkit-resolve) — the protocol mechanism that implements this principle
-- [oddkit_audit](klappy://docs/oddkit/specs/oddkit-audit) — the enforcement mechanism that prevents regression
+- [oddkit execute{action:resolve}](klappy://docs/oddkit/specs/oddkit-resolve) — the protocol mechanism that implements this principle
+- [oddkit execute{action:audit}](klappy://docs/oddkit/specs/oddkit-audit) — the enforcement mechanism that prevents regression
 
 ## Origin
 

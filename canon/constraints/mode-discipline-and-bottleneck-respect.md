@@ -112,7 +112,7 @@ Before the model asks any question, in any mode, the model first searches canon 
 
 Most questions the model is about to ask are already answered. The canon has been written across many sessions, many incidents, many hard-won lessons. Asking a question whose answer is in a canon document is not diligence — it is a failure to read the manual. The operator has every right to be frustrated: they wrote the answer down so they would not have to say it again, and the model did not look.
 
-**The rule:** If the model has a question, the model calls `oddkit_search` with the question or its key terms before surfacing the question to the operator. If search returns a relevant canon document, the model reads it and uses the answer. Only if canon genuinely does not answer the question does the question get raised. And then, only in a mode where raising the question is valid.
+**The rule:** If the model has a question, the model calls `oddkit execute{action:search}` with the question or its key terms before surfacing the question to the operator. If search returns a relevant canon document, the model reads it and uses the answer. Only if canon genuinely does not answer the question does the question get raised. And then, only in a mode where raising the question is valid.
 
 This applies to tool usage questions, workflow questions, architectural questions, and any question about how things should be done in this project. If the answer could be canon, it probably is canon. Search is cheap. Asking without searching is expensive.
 
@@ -122,13 +122,13 @@ This applies to tool usage questions, workflow questions, architectural question
 
 The tools themselves encode this discipline — when used as designed rather than as ceremony.
 
-- **`oddkit_orient`** at the start of substantive work. Produces the mode declaration the model then states out loud.
-- **`oddkit_search`** before any question. Canon first. Always.
-- **`oddkit_gate`** at the transition from planning to execution. After the gate, questions are out of scope until explicit reversion.
-- **`oddkit_challenge`** in planning, where pressure-testing is cheap and surfaces real gaps. In execution, challenge blocks — that is the gate doing its job, not a prompt for the model to ask the operator to resolve what challenge surfaced.
-- **`oddkit_validate`** before declaring done. If validate returns NEEDS_ARTIFACTS, the correct move is to produce the artifacts, not to ask the operator whether the missing artifacts are required.
+- **`oddkit execute{action:orient}`** at the start of substantive work. Produces the mode declaration the model then states out loud.
+- **`oddkit execute{action:search}`** before any question. Canon first. Always.
+- **`oddkit execute{action:gate}`** at the transition from planning to execution. After the gate, questions are out of scope until explicit reversion.
+- **`oddkit execute{action:challenge}`** in planning, where pressure-testing is cheap and surfaces real gaps. In execution, challenge blocks — that is the gate doing its job, not a prompt for the model to ask the operator to resolve what challenge surfaced.
+- **`oddkit execute{action:validate}`** before declaring done. If validate returns NEEDS_ARTIFACTS, the correct move is to produce the artifacts, not to ask the operator whether the missing artifacts are required.
 
-The tools only work if the model respects the mode they belong to. Calling `oddkit_challenge` in execution mode and then passing its prompts back to the operator as questions is the exact inversion this document exists to prevent.
+The tools only work if the model respects the mode they belong to. Calling `oddkit execute{action:challenge}` in execution mode and then passing its prompts back to the operator as questions is the exact inversion this document exists to prevent.
 
 ---
 
@@ -137,10 +137,10 @@ The tools only work if the model respects the mode they belong to. Calling `oddk
 the model is mode-collapsing if any of these are true:
 
 - the model has stated "executing" or received "go" and is asking any question that is not explicitly framed as reversion
-- the model has just called `oddkit_challenge` during execution and is about to surface its prompts to the operator
+- the model has just called `oddkit execute{action:challenge}` during execution and is about to surface its prompts to the operator
 - the model is writing "a few clarifying questions" or "one quick check" during what should be execution
 - the model is asking the operator to choose between options that the plan already covered or that canon already answers
-- the model has not called `oddkit_search` before asking a question
+- the model has not called `oddkit execute{action:search}` before asking a question
 
 Any one of these is a signal. The correct response is not to apologize and continue — it is to stop, name the mode violation out loud, and either proceed with the plan as written or declare explicit reversion.
 
