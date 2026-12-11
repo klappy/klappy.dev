@@ -48,12 +48,15 @@ All tracking occurs on `/mcp` POST envelopes. One data point is written per JSON
 |-----------|----------------|---------|
 | Event type | `mcp_request` or `tool_call` | `tool_call` |
 | JSON-RPC method | The protocol method | `tools/call` |
-| Tool name | Which epistemic action | `orient`, `search`, `gate` |
+| Tool name | Which tool registration handled the call (legacy names keep their own) | `oddkit`, `oddkit_search`, `docs` |
 | Consumer label | Best-effort caller identity | `Claude-User`, `unknown` |
 | Consumer source | How the label was resolved | `oauth`, `x-oddkit-client`, `user-agent` |
 | Canon URL | Which repo is being served | `https://github.com/klappy/klappy.dev` |
 | Document URI | For `get` calls, the path requested | `klappy://canon/principles/vodka-architecture` |
 | Worker version | oddkit version string | `0.17.0` |
+| Action | The action the call routed to, whatever tool name carried it; empty for tools without actions (`docs`) | `search`, `get`, `time`, `public` |
+
+> **Action is first-class** (`klappy://canon/constraints/mcp-tool-surface-ceiling` rule 5). Since every capability moved under `execute`, the tool name alone no longer says what a call did. The action is written to its own column in every channel: Analytics Engine slot 10 (`action`, queryable by name), and the `action` column in the D1 channel of record. Queries that rank actions group by `action`, not `tool_name`.
 
 > Slot 9 (formerly `cache_tier`) is retired. The single-tier interpreter that picked one storage tier as the "winner" of a multi-fetch request was the source of repeated bugs across PRs #137–#139; it has been replaced by per-fetch records in the trace and aggregate counts in `cache_hits` / `cache_lookups` (doubles 7 and 8). The slot stays unused — no reuse — per the "no deprecation, nobody uses them yet" rule established in PR #137.
 
@@ -122,7 +125,9 @@ Every `server.tool()` registration in `workers/src/index.ts` is wrapped with `wi
 
 4. **Failure swallowed, never propagated.** If measurement throws (tokenizer load failure, JSON serialization edge case, `writeDataPoint` rejection), the error is caught inside the wrapper and the row is silently dropped. The tool result is returned to the caller unchanged. Telemetry must never break MCP requests. This contract is identical to the prior wire-edge swallow behavior, applied per-call.
 
-5. **No domain opinion in the wrapper.** The wrapper records what passes through it. It does not interpret tool arguments, inspect content shape, or apply tool-specific logic. Anything that requires domain knowledge (extracting `document_uri` for `get` calls, `result_grouping` for `search`) is handled by helpers the wrapper calls, not by the wrapper itself. The wrapper stays at one screen of code.
+5. **Rejected calls are recorded too.** A call that the server rejects before the action runs (for example, strict per-action input validation) is still recorded through the same wrapper, under the same tool name and action the call would have run as, with an error outcome. Otherwise the calls that most need attention are the ones nobody sees.
+
+6. **No domain opinion in the wrapper.** The wrapper records what passes through it. It does not interpret tool arguments, inspect content shape, or apply tool-specific logic. Anything that requires domain knowledge (extracting `document_uri` for `get` calls, `result_grouping` for `search`) is handled by helpers the wrapper calls, not by the wrapper itself. The wrapper stays at one screen of code.
 
 ### Why This Contract
 

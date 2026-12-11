@@ -18,6 +18,15 @@ This changelog tracks changes to the **Canon pack** as a whole.
 The Canon uses **pack-level versioning** (one version number) rather than per-file versioning.
 Per-file versions are intentionally omitted to reduce ceremony and prevent metadata rot.
 
+## 0.46.0 — 2026-12-11
+
+**The Execute Contract — the action is a first-class field, and each action's input is checked strictly**
+
+### Changed — Constraints
+
+- **MCP Tool Surface Ceiling** (`canon/constraints/mcp-tool-surface-ceiling.md`) — adds rules 5 to 7 for every server that routes through one `execute` verb: record the action as its own field in all telemetry, logs and traces (legacy names and rejected calls included); validate each action's input strictly against its own schema, the one `docs {capability}` serves, with a community-maintained schema library; reject with an error that names the action and gives the `docs` call. Motivating incident: oddkit 0.31.0 logged every legacy call as `oddkit` (klappy/oddkit#250). Captain's ask on the 2026-12-11 call: amend the rules first, then implement.
+- **Telemetry Governance** (`canon/constraints/telemetry-governance.md`) — adds the Action dimension (Analytics Engine slot 10, D1 `action` column), clarifies that Tool name is the registration that handled the call, and adds Emission Contract rule 5: calls rejected before they run are recorded with an error outcome.
+
 ## 0.45.0 — 2026-10-10
 
 **Progress Over Perfection — the stance scattered across nine documents gets its principle**
