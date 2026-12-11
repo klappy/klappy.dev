@@ -25,7 +25,7 @@ target_repo: "outcomes-driven-development"
 
 ## Summary — The Derived Dimension: What the Artifacts, Together, Contradict
 
-For months, `oddkit execute{action:encode}` surfaced tensions as a side effect: writing a project journal in prose, the model would notice that two captured items disagreed and write about it — but the contradiction had no type, no schema, and no home. It lived in prose or vanished. Tension makes that emergent behavior first-class.
+For months, `oddkit_encode` surfaced tensions as a side effect: writing a project journal in prose, the model would notice that two captured items disagreed and write about it — but the contradiction had no type, no schema, and no home. It lived in prose or vanished. Tension makes that emergent behavior first-class.
 
 Tension is the first **second-order** DOLCHEOT type. Every other letter is *asserted* — an author or agent states a Decision, an Observation, a Constraint as content. Tension is *inferred* — computed by a detection pass *over* the other captured artifacts. That is what makes it a projection off the source map rather than a fact entered into it: regeneratable, advisory, and never sovereign unless an author asserts it in their own voice. See `canon/definitions/dolcheo-vocabulary.md` for how Tension joins the core letter set and why it is core (universal) rather than a domain extension.
 

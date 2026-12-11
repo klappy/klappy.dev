@@ -129,7 +129,7 @@ Every `server.tool()` registration in `workers/src/index.ts` is wrapped with `wi
 Three failure modes in the prior wire-edge instrumentation motivated this contract:
 
 - **Streaming-response race.** Reading `response.clone().text()` against MCP SSE bodies inside `ctx.waitUntil` produced empty strings on ~27% of calls in the 30 days preceding adoption, biased toward heavy-response tools. See `klappy://canon/observations/2026-05-14-telemetry-coverage-gap-quantified` for the diagnostic.
-- **Dispatcher bypass.** Tools that built their response envelopes inline in `createServer` (notably `oddkit telemetry{action:policy}` at 93% missing) inherited the same race exposure but had no shared chokepoint to instrument.
+- **Dispatcher bypass.** Tools that built their response envelopes inline in `createServer` (notably `telemetry_policy` at 93% missing) inherited the same race exposure but had no shared chokepoint to instrument.
 - **Batch attribution fiction.** The recording function attributed full HTTP payload shape to every JSON-RPC message in a batch, multiplying the recorded usage by the batch fan-out. Documented as a known imprecision in the code.
 
 The wrapper resolves all three because it measures per-call on in-memory objects. The full architectural rationale and alternatives considered are recorded in `klappy://canon/decisions/DR-20260514-0001-telemetry-wrapper-pattern`.

@@ -51,5 +51,5 @@ Encode tracks the crystallization work itself. Every time `oddkit execute{action
 ## Trigger Words (Fallback Classification)
 
 ```
-encoded, crystallized, captured via encode, persisted, wrote to ledger, journaled, saved encode output, ran oddkit execute{action:encode}
+encoded, crystallized, captured via encode, persisted, wrote to ledger, journaled, saved encode output, ran oddkit_encode
 ```
