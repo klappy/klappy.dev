@@ -77,7 +77,11 @@ three rules apply to every server that adopts this surface.
    `tools/list`. Warn-and-run is the default for every tool name, legacy
    names included. An operator switch may make ignored fields fail instead
    (strict mode); it is off unless set, and the server reports which mode it
-   runs in.
+   runs in, in its capability index (`docs {}`). The switch may leave legacy
+   names on warn-and-run for their remaining deprecation window. Either way,
+   an empty or placeholder value for a shared primary field on an action that
+   takes none (for example `input` on a clock action) is ignored, never
+   failed: callers of the old single-tool surface had to send it.
 7. **A failure names the action and points back to the docs.** The error
    says which action was called, lists each field and what is wrong with it
    (with the likely intended action or field when one is close), and gives
@@ -137,11 +141,13 @@ vodka-architecture. Adopters outside this house are invited, not bound.
 
 `tools/list` on the deployed server returns ≤ 4 entries. For the Execute
 Contract: one `execute` call per action produces telemetry rows whose action
-field equals that action; a deliberately wrong type and a missing required
-field each return `isError: true` with the action named and the
-`docs {capability}` pointer present; and a misspelled or foreign field returns
-a normal result carrying a warning that names the field, its likely intended
-field, and the same pointer (default mode). The spec's vodka
+field equals that action and whose argument-check field is `ok`; a
+deliberately wrong type and a missing required field each return
+`isError: true` with the action named and the `docs {capability}` pointer
+present, recorded as `rejected`; a misspelled or foreign field returns a normal
+result carrying a warning that names the field, its likely intended field, and
+the same pointer, recorded as `ignored` (default mode); and the capability
+index reports the mode. The spec's vodka
 boundary sections ("knows / does not know / is NOT") exist and are consistent
 with the tool list. The server's `docs()` boarding pass cites this constraint's
 URI — code points back at the policy that governs it, closing the policy-first
@@ -165,9 +171,10 @@ One such case is a spec exception; two is evidence the frame is wrong.
   name, so every `execute` call looks the same. Response: record the action
   as its own field (rule 5).
 - **One permissive schema for every action.** `execute` accepts any field for
-  any action, and the action ignores what it does not use. Response:
-  validate against the action's own schema and reject with a pointer to
-  `docs` (rules 6 and 7).
+  any action, and the action silently ignores what it does not use. Response:
+  check against the action's own schema; fail only what the action cannot
+  run, and warn about every ignored field with its likely intended field and
+  a pointer to `docs` (rules 6 and 7).
 
 ## When This Does Not Apply
 
