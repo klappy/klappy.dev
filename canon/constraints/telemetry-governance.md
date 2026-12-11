@@ -30,11 +30,11 @@ The design follows three rules derived from a decade of open-community work in B
 
 1. **Track structural identifiers, never content.** The server counts which tools were called, which repos were served, which document paths were accessed, when, and how often. It never records what was searched for, what documents contained, or what the model responded.
 
-2. **The data is public, not private.** Any user can call `telemetry_public` and see the same dashboard the maintainer sees. Same leaderboard. Same numbers. Same trends. There is no information asymmetry between host and user.
+2. **The data is public, not private.** Any user can call `oddkit telemetry{action:public}` and see the same dashboard the maintainer sees. Same leaderboard. Same numbers. Same trends. There is no information asymmetry between host and user.
 
 3. **Participation is rewarded, not extracted.** Users who identify themselves — via OAuth, header, or any other mechanism — appear on the transparency leaderboard. Identification is encouraged and scored, never coerced. The ask is proportional: every free API requires at least an API key. oddkit asks for less.
 
-This governance document is the authoritative reference for what is tracked, what is excluded, and why. It is fetched at runtime by `telemetry_policy` — not hardcoded in server logic. If the policy changes, this document changes. The server stays the same.
+This governance document is the authoritative reference for what is tracked, what is excluded, and why. It is fetched at runtime by `oddkit telemetry{action:policy}` — not hardcoded in server logic. If the policy changes, this document changes. The server stays the same.
 
 ---
 
@@ -129,7 +129,7 @@ Every `server.tool()` registration in `workers/src/index.ts` is wrapped with `wi
 Three failure modes in the prior wire-edge instrumentation motivated this contract:
 
 - **Streaming-response race.** Reading `response.clone().text()` against MCP SSE bodies inside `ctx.waitUntil` produced empty strings on ~27% of calls in the 30 days preceding adoption, biased toward heavy-response tools. See `klappy://canon/observations/2026-05-14-telemetry-coverage-gap-quantified` for the diagnostic.
-- **Dispatcher bypass.** Tools that built their response envelopes inline in `createServer` (notably `telemetry_policy` at 93% missing) inherited the same race exposure but had no shared chokepoint to instrument.
+- **Dispatcher bypass.** Tools that built their response envelopes inline in `createServer` (notably `oddkit telemetry{action:policy}` at 93% missing) inherited the same race exposure but had no shared chokepoint to instrument.
 - **Batch attribution fiction.** The recording function attributed full HTTP payload shape to every JSON-RPC message in a batch, multiplying the recorded usage by the batch fan-out. Documented as a known imprecision in the code.
 
 The wrapper resolves all three because it measures per-call on in-memory objects. The full architectural rationale and alternatives considered are recorded in `klappy://canon/decisions/DR-20260514-0001-telemetry-wrapper-pattern`.
@@ -243,7 +243,7 @@ Analytics Engine data expires after 3 months. Monthly aggregate snapshots should
 
 This telemetry implementation is infrastructure serving the Maintainability principle. It passes the three-question constraint test:
 
-1. **Has the server grown thick?** No. One `writeDataPoint()` call per message. Two new tools (`telemetry_public`, `telemetry_policy`). The telemetry module is self-contained.
+1. **Has the server grown thick?** No. One `writeDataPoint()` call per message. Two new tools (`oddkit telemetry{action:public}`, `oddkit telemetry{action:policy}`). The telemetry module is self-contained.
 
 2. **Has the server acquired domain opinions?** No. The telemetry tracks tool names, repo URLs, and document paths — structural identifiers that are identical regardless of what knowledge base is being served. The server does not know whether the document at `canon/principles/vodka-architecture` is about software design or cooking recipes.
 
@@ -253,7 +253,7 @@ This telemetry implementation is infrastructure serving the Maintainability prin
 
 ## Query Security Boundary
 
-`telemetry_public` accepts raw SQL and passes it to Cloudflare Analytics Engine. The data is public by design — there is nothing to steal. But the query interface requires infrastructure guards to prevent abuse without adding domain opinions.
+`oddkit telemetry{action:public}` accepts raw SQL and passes it to Cloudflare Analytics Engine. The data is public by design — there is nothing to steal. But the query interface requires infrastructure guards to prevent abuse without adding domain opinions.
 
 ### Threat Model
 
@@ -263,7 +263,7 @@ The data is public. The API token is read-only. The risk is not data exfiltratio
 
 **1. Dataset allowlist.** The server validates that the SQL query targets only the `oddkit_telemetry` dataset. Any query referencing a different dataset is rejected before reaching the Analytics Engine API. This prevents cross-dataset access to other Analytics Engine data on the same Cloudflare account.
 
-**2. Rate limiting.** `telemetry_public` calls are rate-limited per consumer label. The limit protects the Analytics Engine query quota (10,000 queries/day free tier). Rate limiting is infrastructure — it protects the resource, not the data.
+**2. Rate limiting.** `oddkit telemetry{action:public}` calls are rate-limited per consumer label. The limit protects the Analytics Engine query quota (10,000 queries/day free tier). Rate limiting is infrastructure — it protects the resource, not the data.
 
 **3. Error sanitization.** Analytics Engine API errors are caught and returned as generic failure messages. Raw error responses — which may contain account IDs, dataset names, or internal schema details — are never forwarded to the caller.
 

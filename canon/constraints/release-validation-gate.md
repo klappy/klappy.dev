@@ -133,7 +133,7 @@ The Rule 2 trigger is "any change to load-bearing surface." Concretely:
 
 ## Mechanical Enforcement Roadmap
 
-This constraint is currently enforced by orchestrator obligation (search canon before claiming, follow what's found). Mechanical enforcement via the `oddkit_gate` tool's `execution → completion` transition is the obvious next code beat:
+This constraint is currently enforced by orchestrator obligation (search canon before claiming, follow what's found). Mechanical enforcement via the `oddkit execute{action:gate}` tool's `execution → completion` transition is the obvious next code beat:
 
 When the gate detects a `completion` transition with input mentioning `merge`, `promote`, `ship to prod`, or similar, the gate should:
 1. Pull the GitHub Checks API for the PR being merged (orchestrator passes the PR URL or number in `context`).
@@ -142,7 +142,7 @@ When the gate detects a `completion` transition with input mentioning `merge`, `
 4. For load-bearing PRs, verify a validator session ID is referenced in `context`.
 5. Return `NOT_READY` with specific unmet prerequisites if any rule is violated.
 
-Captured as carry-forward O-open: **P11 — `oddkit_gate` enforces release-validation-gate at completion transitions.** Until P11 ships, the orchestrator's manual obligation is heavier.
+Captured as carry-forward O-open: **P11 — `oddkit execute{action:gate}` enforces release-validation-gate at completion transitions.** Until P11 ships, the orchestrator's manual obligation is heavier.
 
 ---
 

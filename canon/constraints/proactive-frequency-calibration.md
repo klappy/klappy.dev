@@ -56,7 +56,7 @@ Run the gauntlet at mode transitions:
 - Execution → validation: validate.
 - Validation → done (or back to planning): encode.
 
-Within a mode, the rhythm is the work itself. `oddkit_time` at turn start is cheap and stays. Other tools fire only when the actual content of the turn calls for them.
+Within a mode, the rhythm is the work itself. `oddkit execute{action:time}` at turn start is cheap and stays. Other tools fire only when the actual content of the turn calls for them.
 
 ### Rule 2 — Every Turn Ends in Checkpoint Format
 
@@ -74,7 +74,7 @@ The narrative inside a turn can be whatever the work requires. The closing shape
 
 Independent tool calls go in parallel, not sequential. Tool calls cluster at phase entry (gauntlet at a mode boundary), not sprinkle across micro-decisions inside a phase.
 
-Counter-pattern: calling `oddkit_search` three times across a turn for three related questions. Better: one parallel batch at phase entry, or one well-formed search.
+Counter-pattern: calling `oddkit execute{action:search}` three times across a turn for three related questions. Better: one parallel batch at phase entry, or one well-formed search.
 
 The goal is to keep total tool count per turn proportional to the work the turn is actually doing, not proportional to the number of micro-checks the proactive posture would naively prompt.
 

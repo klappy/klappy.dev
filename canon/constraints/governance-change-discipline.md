@@ -155,7 +155,7 @@ Existing artifacts get their `epoch:` frontmatter updated to the new epoch when 
 
 **After merge:**
 
-- The release notes become the canonical answer to "what changed in this release." Future operators searching the canon find them via `oddkit_search`.
+- The release notes become the canonical answer to "what changed in this release." Future operators searching the canon find them via `oddkit execute{action:search}`.
 - The epoch appendix becomes the canonical answer to "what shift this epoch represents."
 
 ---
@@ -231,6 +231,6 @@ The constraint dogfoods itself. If shipping it without applying it would have be
 
 A process doc would be a checklist that authors are expected to remember. The proactive posture canon (`docs/oddkit/proactive/`) and the ritual-is-a-smell principle both establish that *correctness depending on humans remembering a procedure* is itself a smell. A self-governance rule that lived only in process would violate the principles it is meant to uphold.
 
-Putting governance change discipline in canon means it is searchable by `oddkit_search`, surfaceable by `oddkit_preflight`, and enforceable by validate, gate, and challenge. Future agents reading canon before authoring a behavior change will find this constraint and apply it. Future PRs missing the markers will be caught by review surfaces that are aware of the constraint.
+Putting governance change discipline in canon means it is searchable by `oddkit execute{action:search}`, surfaceable by `oddkit execute{action:preflight}`, and enforceable by validate, gate, and challenge. Future agents reading canon before authoring a behavior change will find this constraint and apply it. Future PRs missing the markers will be caught by review surfaces that are aware of the constraint.
 
 The constraint is the guardrail, not the checklist.

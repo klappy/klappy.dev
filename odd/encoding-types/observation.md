@@ -12,7 +12,7 @@ epoch: E0008.4
 date: 2026-04-30
 derives_from: "canon/definitions/dolcheo-vocabulary.md, docs/architecture/encode-architecture-problem-and-gaps.md, canon/principles/prompt-over-code.md"
 complements: "odd/encoding-types/decision.md, odd/encoding-types/learning.md, odd/encoding-types/constraint.md, odd/encoding-types/handoff.md, odd/encoding-types/open.md, odd/encoding-types/encode.md, odd/encoding-types/how-to-write-encoding-types.md, odd/encoding-types/serialization-format.md"
-governs: "oddkit_encode parsing and quality scoring for type O"
+governs: "oddkit execute{action:encode} parsing and quality scoring for type O"
 fallback: true
 status: active
 target_repo: "outcomes-driven-development"
@@ -62,7 +62,7 @@ O	{title}	{body}	{source}	{verifiability}
 Example:
 
 ```
-O	Deno user-agent was 39% of oddkit traffic	Deno/2.1.4 accounted for 2,631 of 6,753 total tool calls in the telemetry data. Access pattern was entirely Apocrypha-focused.	telemetry_public SQL query	verified
+O	Deno user-agent was 39% of oddkit traffic	Deno/2.1.4 accounted for 2,631 of 6,753 total tool calls in the telemetry data. Access pattern was entirely Apocrypha-focused.	oddkit telemetry{action:public} SQL query	verified
 ```
 
 ---

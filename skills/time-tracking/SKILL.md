@@ -12,7 +12,7 @@ Claude can track time using available tools. This skill teaches how to find the 
 Before claiming you can't track time, CHECK what tools are available. Use `tool_search` with query "time" or "clock" to discover available tools. Common options:
 
 - **`user_time_v0`** — Platform-native tool. Returns current time and timezone. Zero latency. Always prefer this if available.
-- **`oddkit_time`** (via oddkit MCP) — Stateless interval calculator. Three modes: current time, elapsed since reference, delta between two timestamps. Available if oddkit MCP is connected.
+- **`oddkit execute{action:time}`** (via oddkit MCP) — Stateless interval calculator. Three modes: current time, elapsed since reference, delta between two timestamps. Available if oddkit MCP is connected.
 - **`bash_tool`** — Fallback. Run `date -u +%Y-%m-%dT%H:%M:%S.%3NZ` to get UTC time.
 
 **CRITICAL: Never claim you can't track time without checking first.** You cannot verify what you did not observe — that includes your own capabilities.
@@ -68,7 +68,7 @@ The user should hear ONLY the result, never the mechanism. No JSON. No timestamp
 
 ## Step 3: Time Math
 
-### If using `oddkit_time` (MCP)
+### If using `oddkit execute{action:time}` (MCP)
 
 The tool does the math for you:
 

@@ -110,7 +110,7 @@ mandate is a finding.
 
 ## Scope, Confidence, and Retraction
 
-Adversarial validation (`oddkit_challenge`, 2026-07-17) rightly pressed a principle drawn largely
+Adversarial validation (`oddkit execute{action:challenge}`, 2026-07-17) rightly pressed a principle drawn largely
 from one incident. The honest framing:
 
 **Scope.** This principle governs **buildable capabilities implementing a ruled model** — where a

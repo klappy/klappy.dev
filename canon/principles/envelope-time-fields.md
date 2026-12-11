@@ -47,7 +47,7 @@ Every oddkit tool that reads canon content MUST populate both fields in every re
 - **`server_time`** at the envelope root — the ISO 8601 timestamp at which the response is produced. Always `new Date().toISOString()` called immediately before serialization. Required by canon (`docs/appendices/epoch-8-2`) and by this principle.
 - **`debug.generated_at`** — the `generated_at` field of the content-addressed `BaselineIndex` (or equivalent canon snapshot) the response was built from. When the canon SHA is unchanged across requests, this value MUST be identical across those requests. It is NOT `new Date().toISOString()`.
 
-Tools that do not read canon content (for example, `oddkit_time`, `telemetry_public`, `oddkit_cleanup_storage`) MUST omit `debug.generated_at`. Emitting it with a current wall-clock value in a non-canon-reading tool is the exact ambiguity this principle forbids.
+Tools that do not read canon content (for example, `oddkit execute{action:time}`, `oddkit telemetry{action:public}`, `oddkit execute{action:cleanup_storage}`) MUST omit `debug.generated_at`. Emitting it with a current wall-clock value in a non-canon-reading tool is the exact ambiguity this principle forbids.
 
 ## What `generated_at` Means in a Content-Addressed System
 
@@ -67,26 +67,26 @@ Vodka Architecture (`canon/principles/consistency-same-pattern-every-time`) requ
 
 Tools that MUST emit both `server_time` and `debug.generated_at`:
 
-- `oddkit_orient`
-- `oddkit_search`
-- `oddkit_get`
-- `oddkit_catalog`
-- `oddkit_preflight`
-- `oddkit_gate`
-- `oddkit_challenge`
-- `oddkit_encode`
-- `telemetry_policy` (reads canon)
+- `oddkit execute{action:orient}`
+- `oddkit execute{action:search}`
+- `oddkit execute{action:get}`
+- `oddkit execute{action:catalog}`
+- `oddkit execute{action:preflight}`
+- `oddkit execute{action:gate}`
+- `oddkit execute{action:challenge}`
+- `oddkit execute{action:encode}`
+- `oddkit telemetry{action:policy}` (reads canon)
 
 Tools that MUST emit `server_time` only (no `generated_at`):
 
-- `oddkit_time`
-- `telemetry_public`
-- `oddkit_cleanup_storage`
-- `oddkit_version` (the worker version IS the freshness signal for this tool; `generated_at` would be redundant)
+- `oddkit execute{action:time}`
+- `oddkit telemetry{action:public}`
+- `oddkit execute{action:cleanup_storage}`
+- `oddkit execute{action:version}` (the worker version IS the freshness signal for this tool; `generated_at` would be redundant)
 
 ## How This Landed — The Triggering Observation
 
-On 2026-04-20, a regression-test sweep of oddkit v0.21.0 found that `oddkit_catalog` reported `debug.generated_at` forty-eight minutes behind the envelope's `server_time`. The initial diagnosis was that the field was "stale" and should be regenerated per request.
+On 2026-04-20, a regression-test sweep of oddkit v0.21.0 found that `oddkit execute{action:catalog}` reported `debug.generated_at` forty-eight minutes behind the envelope's `server_time`. The initial diagnosis was that the field was "stale" and should be regenerated per request.
 
 Reading canon surfaced the opposite conclusion. `catalog`'s field was truthful — it propagated the content-addressed index's build time, exactly as anti-cache-lying prescribes. The real violation was that every other canon-reading tool set `debug.generated_at` to `new Date().toISOString()` — identical to `server_time` — hiding the content-freshness signal behind a field that nominally carried the same name as `catalog`'s provenance value.
 

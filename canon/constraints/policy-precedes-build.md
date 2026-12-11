@@ -62,17 +62,17 @@ Per `canon/meta/constraint-driven-audits.md`, a constraint that cannot be audite
 
 ### Hook 1 — The Mode Gate (planning → execution)
 
-Entering **build/execution mode requires a cited, ratified governing mandate.** This is a new named prerequisite on the existing planning → execution transition governed by `canon/bootstrap/model-operating-contract.md` ("At Mode Transitions") and read at runtime by `oddkit_gate` from `klappy://odd/gate/transitions` and `klappy://odd/gate/prerequisites`.
+Entering **build/execution mode requires a cited, ratified governing mandate.** This is a new named prerequisite on the existing planning → execution transition governed by `canon/bootstrap/model-operating-contract.md` ("At Mode Transitions") and read at runtime by `oddkit execute{action:gate}` from `klappy://odd/gate/transitions` and `klappy://odd/gate/prerequisites`.
 
 - Add prerequisite `ratified-governing-policy-cited` to the `planning → execution` (and any `→ execution`/build) transition in `klappy://odd/gate/prerequisites`.
-- `oddkit_gate` returns a gap on that transition when no ratified governing mandate URI is supplied in context. The gate is a contract, not a formality: no mandate URI, no execution mode.
-- `oddkit_preflight` — which fires before any execution step that produces an artifact — surfaces this constraint and **refuses to clear build mode** when the described work cites no ratified governing mandate. "Make the call and proceed" (the bottleneck-respect rule) does not apply to *this* precondition: proceeding to build without a mandate is the one uncertainty execution may not swallow, because it is the uncertainty this constraint exists to stop.
+- `oddkit execute{action:gate}` returns a gap on that transition when no ratified governing mandate URI is supplied in context. The gate is a contract, not a formality: no mandate URI, no execution mode.
+- `oddkit execute{action:preflight}` — which fires before any execution step that produces an artifact — surfaces this constraint and **refuses to clear build mode** when the described work cites no ratified governing mandate. "Make the call and proceed" (the bottleneck-respect rule) does not apply to *this* precondition: proceeding to build without a mandate is the one uncertainty execution may not swallow, because it is the uncertainty this constraint exists to stop.
 
 ### Hook 2 — The Build-PR / CI Check
 
 Every build/implementation PR must **reference its governing mandate URI.** A PR/CI check **fails a build that cites none.**
 
-- The check reads the PR body (and/or a required trailer such as `Governing-Policy: klappy://...`) and the changed files' scope. If the change matches this constraint's `governs` scope and no governing mandate URI is present *and resolvable* via `oddkit_resolve`, the check fails.
+- The check reads the PR body (and/or a required trailer such as `Governing-Policy: klappy://...`) and the changed files' scope. If the change matches this constraint's `governs` scope and no governing mandate URI is present *and resolvable* via `oddkit execute{action:resolve}`, the check fails.
 - This composes with `canon/constraints/release-validation-gate.md` — the mechanical rules that bind every ship — as an additional, non-negotiable gate in the same "convention plus an enforcer is binding" family. It does not replace those rules; it sits alongside them.
 - A failing check is remediated by one of the remediation actions below, never by waiving the requirement silently.
 
@@ -106,7 +106,7 @@ All projects, all builds, all seats, all flights — **fleet-wide.** Any change 
 Structural tests (automatable):
 
 - **T1 — mandate-cited (structural).** The build artifact/PR references a governing mandate URI (e.g., a `Governing-Policy:` trailer or an explicit in-code/PR citation). *Fail → cite-mandate or author-mandate.*
-- **T2 — mandate-resolves (structural).** The cited URI resolves via `oddkit_resolve` to a ratified mandate in the governing scope. *Fail → author-mandate (if none) or fix the citation.*
+- **T2 — mandate-resolves (structural).** The cited URI resolves via `oddkit execute{action:resolve}` to a ratified mandate in the governing scope. *Fail → author-mandate (if none) or fix the citation.*
 - **T3 — gate-cleared (structural).** The session's planning → execution transition recorded the `ratified-governing-policy-cited` prerequisite as satisfied (preflight/gate evidence present). *Fail → block-build.*
 
 Semantic tests (require judgment):
@@ -146,7 +146,7 @@ This constraint is a principle, not a preference, because it names the condition
 
 ## Reconciliation — Where This Sits in the Existing Canon
 
-- **`canon/bootstrap/model-operating-contract.md`** — this constraint adds one named prerequisite (`ratified-governing-policy-cited`) to the existing planning → execution gate and gives `oddkit_preflight` a refusal condition. It does not introduce a new gate system; it names a precondition on the one that exists.
+- **`canon/bootstrap/model-operating-contract.md`** — this constraint adds one named prerequisite (`ratified-governing-policy-cited`) to the existing planning → execution gate and gives `oddkit execute{action:preflight}` a refusal condition. It does not introduce a new gate system; it names a precondition on the one that exists.
 - **`canon/principles/prompt-over-code.md` / vodka architecture** — this is the ordering discipline prompt-over-code presupposes. Prompt-over-code says the policy is the law and the build is derived; policy-precedes-build says the law must exist *first*. Parent principle; this is its ordering corollary.
 - **`canon/meta/constraint-driven-audits.md`** — this constraint is written as an auditable compliance surface (machine-resolvable `governs`, named T1–T5 tests split structural/semantic, remediation vocabulary), so `oddkit audit` can run it and populate the non-blocking drift queue. Note the deliberate exception: the *gate/CI* enforcement (Hooks 1–2) **is** blocking for the specific act of entering build mode / merging a build — audit drift stays non-blocking, but the precondition on building does not.
 - **`canon/constraints/release-validation-gate.md`** — the build-PR-cites-mandate check (Hook 2) composes with the release gate as an additional binding rule; same "convention plus enforcer" family, not a replacement.
@@ -160,7 +160,7 @@ This constraint is a principle, not a preference, because it names the condition
 
 ## How This Constraint Was Authored — Provenance
 
-Authored 2026-07-17 under the Model Operating Contract, in execution mode, on the operator's ruling that policy-first is universal and enforceable fleet-wide. Reconciliation targets were retrieved from live canon via oddkit before drafting, and the draft was pressure-tested with `oddkit_challenge` at `canon-tier-1` stakes; the challenge returned no hard canon tensions and `block_until_addressed: false`. Its substantive prompts drove the additions above: the Edge Cases section (emergency/incident exception with retroactive ratification), the Alternatives Considered section, the Falsifiability & Retraction section, and the borrow-evaluation reconciliation.
+Authored 2026-07-17 under the Model Operating Contract, in execution mode, on the operator's ruling that policy-first is universal and enforceable fleet-wide. Reconciliation targets were retrieved from live canon via oddkit before drafting, and the draft was pressure-tested with `oddkit execute{action:challenge}` at `canon-tier-1` stakes; the challenge returned no hard canon tensions and `block_until_addressed: false`. Its substantive prompts drove the additions above: the Edge Cases section (emergency/incident exception with retroactive ratification), the Alternatives Considered section, the Falsifiability & Retraction section, and the borrow-evaluation reconciliation.
 
 **Honest residuals** (per Axiom 4 — not fabricated, flagged):
 

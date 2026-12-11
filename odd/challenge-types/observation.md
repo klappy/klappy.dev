@@ -11,7 +11,7 @@ tags: ["odd", "oddkit", "challenge", "challenge-type", "observation"]
 epoch: E0008
 date: 2026-04-16
 derives_from: "canon/constraints/epistemic-challenge.md, odd/challenge-types/how-to-write-challenge-types.md"
-governs: "oddkit_challenge behavior for observation type and fallback routing"
+governs: "oddkit execute{action:challenge} behavior for observation type and fallback routing"
 fallback: true
 status: active
 target_repo: "outcomes-driven-development"

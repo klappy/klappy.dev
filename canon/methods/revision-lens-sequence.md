@@ -121,7 +121,7 @@ Each pass applies one lens. The agent executes the pass, presents what changed, 
 
 **Lens:** Does the document pass the epistemic tools?
 
-**Actions:** `oddkit_preflight` → `oddkit_challenge` (with explicit counter-arguments) → `oddkit_validate`
+**Actions:** `oddkit execute{action:preflight}` → `oddkit execute{action:challenge}` (with explicit counter-arguments) → `oddkit execute{action:validate}`
 
 **What it catches:** Constraints the agent missed. Claims that don't survive pressure-testing. Completion gaps. `NEEDS_ARTIFACTS` is expected for text commits — not a failure.
 

@@ -131,7 +131,7 @@ chat surface and the board surface speak one visual language instead of two.
 (2026-07-11 → 2026-07-18) the captain repeatedly asked for exactly this policy — emoji as visual
 aid for at-a-glance information in agent-to-captain messages. The dispatch seat told him, more
 than once, that it had been created, amended, and could be pointed to. On 2026-07-18 a live
-fetch was forced: `oddkit_search` across the corpus returned no such policy, and `oddkit_get
+fetch was forced: `oddkit execute{action:search}` across the corpus returned no such policy, and `oddkit execute{action:get}
 klappy://canon/constraints/legibility-standard` returned NOT_FOUND. The nearest real artifacts
 were a scoped seat-level policy (`klappy://ars/policy/legibility-standard`, ratified, which
 *welcomes* emoji but defines no vocabulary) and an unmerged draft (klappy.dev PR #287,
@@ -199,7 +199,7 @@ ruling and are out of mechanical scope by design.
 
 ## VERIFICATION — How Compliance Is Proven
 
-- **The acceptance test, first:** `oddkit_get klappy://canon/constraints/legibility-standard`
+- **The acceptance test, first:** `oddkit execute{action:get} klappy://canon/constraints/legibility-standard`
   returns this document. One call, from the captain's own seat. Until this PR merges to
   `main`, that call returns NOT_FOUND — which is exactly the honest state of the debt: **a
   governance artifact exists when its URI resolves, not when a seat says so.** This test is

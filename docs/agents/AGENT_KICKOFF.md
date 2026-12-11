@@ -27,7 +27,7 @@ See `canon/values/axioms.md` for the four foundational axioms from which all ODD
 Before doing anything, orient against the goal using OddKit:
 
 ```
-oddkit_orient: <your goal or task description>
+oddkit execute{action:orient}: <your goal or task description>
 ```
 
 This assesses your epistemic mode (exploration, planning, execution), surfaces unresolved items, and identifies relevant canon references.
@@ -45,7 +45,7 @@ If you are unsure about the current epoch or task scope, STOP and ask the human.
 3. `canon/constraints/definition-of-done.md` — what "done" means
 4. `canon/constraints/README.md` — non-negotiables that shape all work
 
-Use `oddkit_search` or `oddkit_get` to retrieve any document you need.
+Use `oddkit execute{action:search}` or `oddkit execute{action:get}` to retrieve any document you need.
 
 ---
 
@@ -54,7 +54,7 @@ Use `oddkit_search` or `oddkit_get` to retrieve any document you need.
 Before implementing, run a preflight check:
 
 ```
-oddkit_preflight: <description of what you are about to implement>
+oddkit execute{action:preflight}: <description of what you are about to implement>
 ```
 
 This returns:
@@ -73,8 +73,8 @@ Implement what the task requires.
 
 - Do NOT modify Canon without explicit human approval
 - Do NOT invent requirements not in the task
-- Use `oddkit_challenge` to pressure-test assumptions
-- Use `oddkit_gate` before transitioning between modes (exploration → planning → execution)
+- Use `oddkit execute{action:challenge}` to pressure-test assumptions
+- Use `oddkit execute{action:gate}` before transitioning between modes (exploration → planning → execution)
 
 If the task is ambiguous, note the ambiguity and ask for clarification. Do not guess.
 
@@ -97,7 +97,7 @@ Work is not done until evidence exists. Per the Definition of Done:
 Before claiming done:
 
 ```
-oddkit_validate: <completion claim with artifact references>
+oddkit execute{action:validate}: <completion claim with artifact references>
 ```
 
 If NEEDS_ARTIFACTS: provide the missing evidence. Do not assert done without validation.

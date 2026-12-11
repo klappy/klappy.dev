@@ -76,7 +76,7 @@ A single encode call with multiple types:
 
 ```
 D	TSV as encode format	Governance defines TSV as the serialization format for encode input and storage.	Deterministic parsing, edge-efficient, human-readable, concatenatable.	JSON, CSV, markdown, SQL	permanent
-O	Deno user-agent was 39% of traffic	Deno/2.1.4 accounted for 2,631 of 6,753 total tool calls.	telemetry_public SQL query	verified
+O	Deno user-agent was 39% of traffic	Deno/2.1.4 accounted for 2,631 of 6,753 total tool calls.	oddkit telemetry{action:public} SQL query	verified
 L	Platform-agnostic ID requires URL-level mechanisms	Headers vary by platform. URLs are universal.	O: Labeled consumers only got credit for initialize events	general
 C	Server must not hardcode encoding keywords	Type vocabulary is extensible via governance, not code.	D: Governance-driven encode architecture	permanent
 H	Implement TSV parsing in encode handler	Replace detectEncodeType regex with governance-driven field parsing.		next session

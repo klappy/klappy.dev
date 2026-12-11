@@ -42,7 +42,7 @@ This is not pedantry. It is the same axiom as `klappy://canon/observations/time-
 
 ## Practical Application
 
-**For any canon document that describes code behavior:** include `describes_state_at: <commit_sha or version_tag>` in frontmatter. Future readers can compare against current HEAD and detect potential staleness mechanically. (`oddkit_audit` may eventually surface this; not blocking on that.)
+**For any canon document that describes code behavior:** include `describes_state_at: <commit_sha or version_tag>` in frontmatter. Future readers can compare against current HEAD and detect potential staleness mechanically. (`oddkit execute{action:audit}` may eventually surface this; not blocking on that.)
 
 **For any model conversation in execution mode:** before claiming "the tool does X," fetch the code. `git clone --depth 1` is cheap. `curl https://api.github.com/.../contents/path` is cheaper. No claim about code state may be sourced exclusively from canon, ever.
 
@@ -82,7 +82,7 @@ This principle complements rather than replaces:
 - **You Cannot Verify What You Did Not Observe** (Axiom 4) — the verification half. This principle names the most common shape of the violation: substituting document-reading for code-reading.
 - **DRY: Canon Says It Once** (`klappy://canon/principles/dry-canon-says-it-once`) — protects canon from self-redundancy. This principle protects canon from claiming authority it doesn't possess.
 - **Vodka Architecture** (`klappy://canon/principles/vodka-architecture`) — the structural reason canon must not embed code claims: canon is meant to be slow and stable; code is meant to be fast and replaceable. Mixing the two corrupts both.
-- **Time-Blindness Axiom Violation** (`klappy://canon/observations/time-blindness-axiom-violation`) — the observation that motivated the `oddkit_time` first-call rule. This principle is the same shape: substituting inference for observation, this time for code state instead of clock state.
+- **Time-Blindness Axiom Violation** (`klappy://canon/observations/time-blindness-axiom-violation`) — the observation that motivated the `oddkit execute{action:time}` first-call rule. This principle is the same shape: substituting inference for observation, this time for code state instead of clock state.
 
 ---
 

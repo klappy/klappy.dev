@@ -54,7 +54,7 @@ Standard oddkit frontmatter with these conventions for best results:
 |---|---|
 | uri | `klappy://odd/encoding-types/{type-name}` |
 | tags | Should include `encoding-type` — this is the tag the server searches for |
-| governs | Should reference `oddkit_encode parsing and quality scoring for type {letter}` |
+| governs | Should reference `oddkit execute{action:encode} parsing and quality scoring for type {letter}` |
 | derives_from | Should include `docs/oddkit/proactive/dolche-vocabulary.md` |
 
 The `encoding-type` tag is the discovery mechanism. The server searches for articles tagged `encoding-type` at encode time. Without this tag, the server won't discover the type — but nothing breaks.

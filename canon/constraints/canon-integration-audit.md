@@ -42,9 +42,9 @@ All three gaps share a root cause: the existing gauntlets optimize for *is this 
 
 | Audit | What it checks | Fires at | Closes |
 |---|---|---|---|
-| **Concept audit** | Every named concept in the doc has a canon home, or an explicit essay-only decision is recorded | `oddkit_gate` on the `drafting → peer-review-ready` transition | Gap 1 |
-| **Adjacent-canon audit** | Every load-bearing claim references all matching existing canon via `derives_from` or inline citation | `oddkit_preflight` before `derives_from` is finalized | Gap 2 |
-| **Validator-completeness audit** | The validator used to certify frontmatter schema compliance exercises type-discipline for every field the schema specifies types for — not just presence | `oddkit_validate` before the merge-gate approval is claimed | Gap 3 |
+| **Concept audit** | Every named concept in the doc has a canon home, or an explicit essay-only decision is recorded | `oddkit execute{action:gate}` on the `drafting → peer-review-ready` transition | Gap 1 |
+| **Adjacent-canon audit** | Every load-bearing claim references all matching existing canon via `derives_from` or inline citation | `oddkit execute{action:preflight}` before `derives_from` is finalized | Gap 2 |
+| **Validator-completeness audit** | The validator used to certify frontmatter schema compliance exercises type-discipline for every field the schema specifies types for — not just presence | `oddkit execute{action:validate}` before the merge-gate approval is claimed | Gap 3 |
 
 The audits are named for the check they perform, not for the tool that fires them. The canon doc is the content. The tool call is the trigger. Both pieces are needed; neither alone is sufficient.
 
@@ -60,7 +60,7 @@ A *named concept* is a term the author intends the reader to adopt as vocabulary
 
 Before a doc transitions from `drafting` to `peer-review-ready`, the author or agent lists every named concept introduced or sharpened in the doc. For each:
 
-- **Search canon for the concept.** Use `oddkit_search` with multiple queries that cover the concept's distinctive language. A single query is insufficient — the concept may be canonized under a different phrasing.
+- **Search canon for the concept.** Use `oddkit execute{action:search}` with multiple queries that cover the concept's distinctive language. A single query is insufficient — the concept may be canonized under a different phrasing.
 - **If canon exists:** cite it in `derives_from` or in a body link. The concept is integrated.
 - **If canon does not exist:** decide explicitly — either write the canon now (recommended when the concept is load-bearing across multiple domains) or record that it is essay-only (acceptable when the name is a rhetorical frame, not a principle the author wants others to adopt).
 
@@ -68,7 +68,7 @@ Before a doc transitions from `drafting` to `peer-review-ready`, the author or a
 
 At rev 5, the working title became *Penny Wise and Pound Foolish — Why I Build the Dream House Before Cutting*. The concept "Dream House Principle" was now a named methodology intended for reader adoption. The audit would have asked: does this have a canon home?
 
-`oddkit_search` with queries like *"dream house principle"*, *"draw before cut"*, *"cut from contact with reality"*, *"design-then-sacrifice methodology"* would have returned no matching canon. The audit would have forced the decision: write `canon/principles/dream-house-principle.md` now, or record that the principle is essay-only.
+`oddkit execute{action:search}` with queries like *"dream house principle"*, *"draw before cut"*, *"cut from contact with reality"*, *"design-then-sacrifice methodology"* would have returned no matching canon. The audit would have forced the decision: write `canon/principles/dream-house-principle.md` now, or record that the principle is essay-only.
 
 The right decision was to write the canon. Writing it at rev 5 instead of rev 23 would have avoided 18 rounds of sharpening in the essay without canonical cross-reference. The essay could have cited the canon from the beginning; the canon's Verification section could have informed the essay's prescriptions; the cross-reference graph could have been complete from rev 0.
 
@@ -114,7 +114,7 @@ The knowledge base has an authoritative frontmatter schema (`canon/meta/frontmat
 
 ### The Check Procedure
 
-Before `oddkit_validate` is invoked to close the merge gate, the validator being relied on must be checked against the schema specification. The check is mechanical:
+Before `oddkit execute{action:validate}` is invoked to close the merge gate, the validator being relied on must be checked against the schema specification. The check is mechanical:
 
 - **Every field the schema specifies a type for must be type-checked.** Booleans must be tested for `bool`, not presence. Integers must be tested for `int`, not string. Strings must be tested for `str` (not `list`, not `dict`). Arrays must be tested for `list` of the required element shape. Dates must be tested for native `date` or its ISO-8601 string form.
 - **Enum values must be range-checked.** Fields with enumerated allowed values must be tested against the allowed set, not just for presence.
@@ -145,17 +145,17 @@ The audit passes when the validator used to close the merge gate implements type
 
 The three audits fire at three different transition points in the doc-producing workflow:
 
-- **Adjacent-canon audit → `oddkit_preflight`.** Preflight is the natural place for adjacent-canon search because it fires before the document starts accumulating citations. A preflight result that includes "canon matching your load-bearing claims: X, Y, Z" primes the author to cite correctly from rev 0.
-- **Concept audit → `oddkit_gate`.** Gate is the natural place for concept audit because it fires at the `drafting → peer-review-ready` transition — the moment the document's named concepts solidify enough to matter. A gate check that surfaces "concept A has no canon home: write it or declare essay-only" forces the explicit decision before the document stabilizes.
-- **Validator-completeness audit → `oddkit_validate`.** Validate is the natural place for the validator check because validate is the tool whose green verdict closes the merge gate. A validate call that reports "your validator implements 7 of 12 schema type-checks; consult this canon for the missing checks" prevents the false-green pattern that rev 21 exposed.
+- **Adjacent-canon audit → `oddkit execute{action:preflight}`.** Preflight is the natural place for adjacent-canon search because it fires before the document starts accumulating citations. A preflight result that includes "canon matching your load-bearing claims: X, Y, Z" primes the author to cite correctly from rev 0.
+- **Concept audit → `oddkit execute{action:gate}`.** Gate is the natural place for concept audit because it fires at the `drafting → peer-review-ready` transition — the moment the document's named concepts solidify enough to matter. A gate check that surfaces "concept A has no canon home: write it or declare essay-only" forces the explicit decision before the document stabilizes.
+- **Validator-completeness audit → `oddkit execute{action:validate}`.** Validate is the natural place for the validator check because validate is the tool whose green verdict closes the merge gate. A validate call that reports "your validator implements 7 of 12 schema type-checks; consult this canon for the missing checks" prevents the false-green pattern that rev 21 exposed.
 
 The doc defines *what* the audits check. The tool wiring is what makes the audits fire proactively. Canon defines the rule; oddkit enforces it.
 
 ### Tool-Wiring Dependency
 
-The proactive-enforcement side of this constraint depends on the oddkit tools exposing the three audits at the transition points above. As of the date this doc is written, the tool-side enforcement is tracked as `P11 — mechanical enforcement of release-validation-gate in oddkit_gate at execution→completion transitions` in the klappy/oddkit repo's session ledgers, and the release-validation-gate is the precedent pattern.
+The proactive-enforcement side of this constraint depends on the oddkit tools exposing the three audits at the transition points above. As of the date this doc is written, the tool-side enforcement is tracked as `P11 — mechanical enforcement of release-validation-gate in oddkit execute{action:gate} at execution→completion transitions` in the klappy/oddkit repo's session ledgers, and the release-validation-gate is the precedent pattern.
 
-Expanding P11's scope — from release-validation-gate enforcement alone to canon-integration-audit enforcement alongside — is the work that makes the audits fire proactively. Until that ships, this canon doc is passively discoverable (via `oddkit_search`) and citable from the existing workflow, but the audits do not fire without the author or agent invoking them.
+Expanding P11's scope — from release-validation-gate enforcement alone to canon-integration-audit enforcement alongside — is the work that makes the audits fire proactively. Until that ships, this canon doc is passively discoverable (via `oddkit execute{action:search}`) and citable from the existing workflow, but the audits do not fire without the author or agent invoking them.
 
 This is an honest acknowledgment, not a hedge: defining the rule in canon is necessary but not sufficient. The rule becomes load-bearing only when the tool wiring exists. Both pieces are required for the proactive property.
 

@@ -142,7 +142,7 @@ Each operates by the same logic: define a contract, hand it to a consumer, lock 
 
 ## Origin
 
-This principle was articulated by the operator during the `klappy/ptxprint-mcp` telemetry-feature planning conversation on 2026-04-30. The deciding-argument case was H-T3 of `klappy://canon/encodings/telemetry-feature-planning-ledger`: the operator was asked whether to amend the v1.2 spec to add two new tools (telemetry_public, telemetry_policy) or to ship a new v1.3 spec. The answer was unambiguous: *"Specs shouldn't be changed after implementation. V1.3 is the right call."* v1.2 was already implemented (Worker, Container, four tools live); amending its spec would have changed the contract under a working build.
+This principle was articulated by the operator during the `klappy/ptxprint-mcp` telemetry-feature planning conversation on 2026-04-30. The deciding-argument case was H-T3 of `klappy://canon/encodings/telemetry-feature-planning-ledger`: the operator was asked whether to amend the v1.2 spec to add two new tools (oddkit telemetry{action:public}, oddkit telemetry{action:policy}) or to ship a new v1.3 spec. The answer was unambiguous: *"Specs shouldn't be changed after implementation. V1.3 is the right call."* v1.2 was already implemented (Worker, Container, four tools live); amending its spec would have changed the contract under a working build.
 
 A retroactive realization in the same session: an earlier commit (`ae4e60c` on `klappy/ptxprint-mcp`) had edited the v1.2 spec to add references to the not-yet-built telemetry tools. Per the principle, that was a violation. The operator confirmed the revert. The principle was already governing the next decision before it was named.
 
